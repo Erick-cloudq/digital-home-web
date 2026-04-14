@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Home - Tu Tienda en Línea en Guatemala</title>
+    <meta name="description"
+        content="Digital Home: La mejor tienda en línea de Guatemala. Electrónica, computación, hogar, muebles y más con envío a todo el país.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #f5f5f7;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --bg-glass-hover: rgba(255, 255, 255, 0.95);
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-muted: #86868b;
+            --accent-blue: #0071e3;
+            --accent-blue-hover: #0077ED;
+            --accent-emerald: #34c759;
+            --accent-purple: #af52de;
+            --accent-pink: #ff2d55;
+            --accent-amber: #ff9500;
+            --accent-red: #ff3b30;
+            --accent-teal: #5ac8fa;
+            --border-color: rgba(0, 0, 0, 0.06);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --nav-height: 64px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c4;
+            border-radius: 3px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes cartBounce {
+            0% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.3)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        /* NAV */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .nav-logo i {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .nav-logo span {
+            color: var(--text-primary);
+        }
+
+        .nav-search {
+            flex: 1;
+            max-width: 460px;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .nav-search input {
+            width: 100%;
+            padding: 9px 16px 9px 40px;
+            background: #f0f0f3;
+            border: 1px solid transparent;
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .nav-search input:focus {
+            background: #fff;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.1);
+        }
+
+        .nav-search input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .nav-search i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background: #f0f0f3;
+            color: var(--text-primary);
+        }
+
+        .nav-btn i {
+            font-size: 1.05rem;
+        }
+
+        .nav-btn .cart-badge {
+            position: absolute;
+            top: 1px;
+            right: 6px;
+            background: var(--accent-red);
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn .cart-badge.bounce {
+            animation: cartBounce 0.4s ease;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            padding: 6px;
+        }
+
+        #app {
+            margin-top: var(--nav-height);
+            min-height: calc(100vh - var(--nav-height));
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 520px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1d1d1f 0%, #2c2c3a 40%, #0071e3 100%);
+        }
+
+        .hero-bg-shapes {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero h1 .gtext {
+            background: linear-gradient(135deg, #5ac8fa, #34c759, #af52de);
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 560px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 26px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(0, 113, 227, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f3;
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8eb;
+            transform: translateY(-1px);
+        }
+
+        .btn-white {
+            background: #fff;
+            color: var(--text-primary);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success {
+            background: var(--accent-emerald);
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(52, 199, 89, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-sm {
+            padding: 7px 16px;
+            font-size: 0.78rem;
+        }
+
+        .btn-lg {
+            padding: 13px 34px;
+            font-size: 0.95rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f0f0f3;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .btn-icon:hover {
+            background: var(--accent-blue);
+            color: #fff;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 3.5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .section-title i {
+            margin-right: 8px;
+        }
+
+        /* CATEGORIES */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+        }
+
+        .category-card {
+            position: relative;
+            padding: 1.5rem 1rem;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .category-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-md);
+            font-size: 1.3rem;
+            color: #fff;
+        }
+
+        .category-card h3 {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .category-card .cat-count {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* PRODUCTS */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            animation: slideUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .product-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: #f9f9f9;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .badge-offer {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        .badge-new {
+            background: var(--accent-emerald);
+            color: #fff;
+        }
+
+        .product-actions-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-actions-overlay {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 1rem 1.1rem 1.2rem;
+        }
+
+        .product-category-label {
+            font-size: 0.68rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .product-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 5px 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.3;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin: 5px 0;
+        }
+
+        .product-rating .stars {
+            color: var(--accent-amber);
+            font-size: 0.7rem;
+        }
+
+        .product-rating .rating-count {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .product-price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .product-price-old {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-left: 6px;
+        }
+
+        .product-add-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .product-add-btn:hover {
+            transform: scale(1.1);
+            background: var(--accent-blue-hover);
+        }
+
+        /* DETAIL */
+        .product-detail {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .detail-image-container {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            background: #f9f9f9;
+            border: 1px solid var(--border-color);
+            height: 480px;
+        }
+
+        .detail-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-info h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .detail-category {
+            color: var(--accent-blue);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .detail-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1.2rem;
+        }
+
+        .detail-rating .stars {
+            color: var(--accent-amber);
+            font-size: 1rem;
+        }
+
+        .detail-rating .avg {
+            font-weight: 700;
+        }
+
+        .detail-rating .count {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .detail-price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 1.2rem;
+        }
+
+        .detail-price .old-price {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        .detail-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .detail-specs {
+            background: #f9f9fb;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.3rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .detail-specs h3 {
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-blue);
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.88rem;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: var(--text-muted);
+        }
+
+        .spec-value {
+            font-weight: 600;
+        }
+
+        .detail-quantity {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            background: #f0f0f3;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover {
+            background: #e0e0e3;
+        }
+
+        .qty-value {
+            width: 44px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .detail-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        /* REVIEWS */
+        .reviews-section {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+
+        .reviews-section h2 {
+            margin-bottom: 1.3rem;
+            font-size: 1.2rem;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 0.8rem;
+        }
+
+        .rating-input .star-btn {
+            background: transparent;
+            color: #d1d1d6;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .rating-input .star-btn.active,
+        .rating-input .star-btn:hover {
+            color: var(--accent-amber);
+            transform: scale(1.1);
+        }
+
+        .review-form {
+            margin-bottom: 1.5rem;
+        }
+
+        .review-form textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: #f5f5f7;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            resize: vertical;
+            min-height: 70px;
+            font-size: 0.88rem;
+            margin-bottom: 0.8rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .review-form textarea:focus {
+            border-color: var(--accent-blue);
+            background: #fff;
+        }
+
+        .review-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .review-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #fff;
+        }
+
+        .review-author {
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        .review-date {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+
+        .review-stars {
+            color: var(--accent-amber);
+            font-size: 0.75rem;
+        }
+
+        .review-text {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        /* CART */
+        .cart-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .cart-page h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .cart-item:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cart-item-img {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #f9f9f9;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 2px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-blue);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-remove {
+            background: transparent;
+            color: var(--accent-red);
+            font-size: 1rem;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .cart-item-remove:hover {
+            transform: scale(1.15);
+        }
+
+        .cart-summary {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+        }
+
+        .cart-summary h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .cart-summary-total {
+            font-size: 1.2rem;
+            font-weight: 800;
+            border-bottom: none;
+            padding-top: 0.8rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .cart-empty i {
+            font-size: 3.5rem;
+            color: #d1d1d6;
+            margin-bottom: 1rem;
+        }
+
+        /* FORMS */
+        .form-page {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .form-page.wide {
+            max-width: 860px;
+        }
+
+        .form-container {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .form-header h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            background: #f5f5f7;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.08);
+            background: #fff;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2386868b' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 34px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .form-toggle {
+            text-align: center;
+            margin-top: 1.2rem;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        .form-toggle a {
+            color: var(--accent-blue);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* CHECKOUT */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 2rem;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .order-summary-sidebar {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: calc(var(--nav-height) + 2rem);
+        }
+
+        .payment-card-visual {
+            width: 100%;
+            height: 170px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, #1d1d1f, #3a3a4a, #0071e3);
+            padding: 1.3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 1.8rem;
+            box-shadow: var(--shadow-lg);
+            color: #fff;
+        }
+
+        .card-chip {
+            width: 38px;
+            height: 28px;
+            background: linear-gradient(135deg, #d4af37, #f5d76e);
+            border-radius: 5px;
+        }
+
+        .card-number-display {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+        }
+
+        /* DELIVERY */
+        .delivery-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .delivery-option {
+            padding: 1.8rem;
+            background: #fff;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .delivery-option:hover,
+        .delivery-option.selected {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.1);
+        }
+
+        .delivery-option i {
+            font-size: 2.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 0.8rem;
+        }
+
+        .delivery-option h3 {
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .delivery-option p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ADMIN */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: calc(100vh - var(--nav-height));
+        }
+
+        .admin-sidebar {
+            background: #fff;
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+        }
+
+        .admin-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 1.3rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.88rem;
+        }
+
+        .admin-sidebar-item:hover,
+        .admin-sidebar-item.active {
+            background: #f0f0f3;
+            color: var(--accent-blue);
+            border-right: 3px solid var(--accent-blue);
+        }
+
+        .admin-content {
+            padding: 2rem;
+            background: var(--bg-primary);
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.3rem;
+        }
+
+        .stat-card .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .stat-card .stat-label {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+
+        .admin-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            background: #fafafa;
+        }
+
+        .admin-table tr:hover td {
+            background: #f9f9fb;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.15s ease;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            max-width: 520px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: scaleIn 0.25s ease;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.3rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.2rem;
+        }
+
+        .modal-close {
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            padding: 4px;
+        }
+
+        /* TOAST */
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            min-width: 280px;
+            animation: slideUp 0.25s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toast-success {
+            background: #fff;
+            color: var(--accent-emerald);
+            border-left: 4px solid var(--accent-emerald);
+        }
+
+        .toast-error {
+            background: #fff;
+            color: var(--accent-red);
+            border-left: 4px solid var(--accent-red);
+        }
+
+        .toast-info {
+            background: #fff;
+            color: var(--accent-blue);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .breadcrumb {
+            padding: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb a {
+            color: var(--accent-blue);
+        }
+
+        .confirmation-page {
+            text-align: center;
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .confirmation-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #fff;
+            margin: 0 auto 1.5rem;
+            animation: scaleIn 0.4s ease;
+        }
+
+        .confirmation-page h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .order-number {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            background: #f0f0f3;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #1d1d1f;
+            color: #fff;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.82rem;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.82rem;
+            padding: 3px 0;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer .btn-icon {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer .btn-icon:hover {
+            background: var(--accent-blue);
+            color: #fff;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            cursor: pointer;
+            padding: 6px 0;
+            margin-bottom: 0.8rem;
+            background: none;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            color: var(--accent-blue);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-success {
+            color: var(--accent-emerald);
+        }
+
+        .text-danger {
+            color: var(--accent-red);
+        }
+
+        .mt-2 {
+            margin-top: 0.8rem;
+        }
+
+        .mt-4 {
+            margin-top: 1.5rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 1.2rem;
+        }
+
+        .mobile-search {
+            display: none;
+            padding: 0 1rem 0.8rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mobile-search.show {
+            display: block;
+        }
+
+        .mobile-search input {
+            width: 100%;
+            padding: 9px 14px;
+            background: #f0f0f3;
+            border: 1px solid transparent;
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        @media(max-width:1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                display: none;
+            }
+
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .nav-search {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-btn span:not(.cart-badge) {
+                display: none;
+            }
+
+            .hero {
+                height: 380px;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-image-container {
+                height: 280px;
+            }
+
+            .delivery-options {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media(max-width:480px) {
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* =========================================
+   Botón Flotante de WhatsApp
+   ========================================= */
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            /* Tamaño grande del botón */
+            height: 65px;
+            bottom: 30px;
+            /* Separación desde abajo */
+            right: 30px;
+            /* Separación desde la derecha */
+            background-color: #25d366;
+            /* Color oficial de WhatsApp */
+            color: #ffffff;
+            border-radius: 50%;
+            /* Lo hace un círculo perfecto */
+            text-align: center;
+            font-size: 35px;
+            /* Tamaño del ícono */
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            /* Asegura que flote por encima de TODO */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            /* Efecto de rebote al pasar el mouse */
+            background-color: #20b858;
+            color: #ffffff;
+        }
+
+        /* Ajuste para pantallas móviles (opcional) */
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 30px;
+            }
+        }
+
+        /* =========================================
+   Botón Flotante de WhatsApp
+   ========================================= */
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            /* Tamaño grande del botón */
+            height: 65px;
+            bottom: 30px;
+            /* Separación desde abajo */
+            right: 30px;
+            /* Separación desde la derecha */
+            background-color: #25d366;
+            /* Color oficial de WhatsApp */
+            color: #ffffff;
+            border-radius: 50%;
+            /* Lo hace un círculo perfecto */
+            text-align: center;
+            font-size: 35px;
+            /* Tamaño del ícono */
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            /* Asegura que flote por encima de TODO */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            /* Efecto de rebote al pasar el mouse */
+            background-color: #20b858;
+            color: #ffffff;
+        }
+
+        /* Ajuste para pantallas móviles (opcional) */
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<a href="https://wa.me/50241571803" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    aria-label="Contáctanos por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="navigateTo('home')"><i class="fas fa-store"></i><span>Digital Home</span>
+            </div>
+            <div class="nav-search"><i class="fas fa-search"></i><input type="text" id="searchInput"
+                    placeholder="Buscar productos..." oninput="handleSearch(this.value)"></div>
+            <div class="nav-actions">
+                <button class="nav-btn" onclick="navigateTo('home')" title="Inicio"><i
+                        class="fas fa-home"></i><span>Inicio</span></button>
+                <button class="nav-btn" id="userNavBtn" onclick="navigateTo('login')" title="Mi Cuenta"><i
+                        class="fas fa-user"></i><span id="userNavText">Cuenta</span></button>
+                <button class="nav-btn" onclick="navigateTo('cart')" title="Carrito" id="cartNavBtn"><i
+                        class="fas fa-shopping-cart"></i><span>Carrito</span><span class="cart-badge hidden"
+                        id="cartBadge">0</span></button>
+                <button class="mobile-menu-btn" onclick="toggleMobileSearch()"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-search" id="mobileSearch"><input type="text" placeholder="Buscar productos..."
+            oninput="handleSearch(this.value)"></div>
+    <div id="app"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ===== CATEGORIAS =====
+        const CATEGORIES = [
+            { id: 'electronica', name: 'Electrónica', icon: 'fas fa-tv', color: '#0071e3', gradient: 'linear-gradient(135deg,#0055b8,#0071e3)' },
+            { id: 'hogar', name: 'Hogar', icon: 'fas fa-couch', color: '#34c759', gradient: 'linear-gradient(135deg,#248a3d,#34c759)' },
+            { id: 'computacion', name: 'Computación', icon: 'fas fa-laptop', color: '#af52de', gradient: 'linear-gradient(135deg,#8944ab,#af52de)' },
+            { id: 'accesorios', name: 'Accesorios', icon: 'fas fa-headphones', color: '#ff2d55', gradient: 'linear-gradient(135deg,#d4234a,#ff2d55)' },
+            { id: 'muebles', name: 'Muebles', icon: 'fas fa-chair', color: '#ff9500', gradient: 'linear-gradient(135deg,#c77700,#ff9500)' },
+            { id: 'cocina', name: 'Cocina', icon: 'fas fa-utensils', color: '#ff3b30', gradient: 'linear-gradient(135deg,#cc2f27,#ff3b30)' },
+            { id: 'videojuegos', name: 'Videojuegos', icon: 'fas fa-gamepad', color: '#5856d6', gradient: 'linear-gradient(135deg,#4644ab,#5856d6)' },
+            { id: 'ropa', name: 'Ropa', icon: 'fas fa-tshirt', color: '#5ac8fa', gradient: 'linear-gradient(135deg,#47a0c8,#5ac8fa)' },
+            { id: 'herramientas', name: 'Herramientas', icon: 'fas fa-tools', color: '#ff9500', gradient: 'linear-gradient(135deg,#996300,#ff9500)' },
+            { id: 'smart', name: 'Tech Inteligente', icon: 'fas fa-robot', color: '#30b0c7', gradient: 'linear-gradient(135deg,#1f7a8a,#30b0c7)' }
+        ];
+
+        // ===== PRODUCTOS CON IMAGENES REALES =====
+        const PRODUCTS_DATA = [
+            // === ELECTRÓNICA (12) ===
+            { id: 1, cat: 'electronica', name: 'Smart TV Samsung 55" 4K', price: 4999.99, img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=300&fit=crop', desc: 'Televisor Samsung 55" con resolución 4K UHD, HDR10+, Smart TV Tizen. Imagen espectacular y colores vibrantes para disfrutar películas, series y deportes como nunca antes.', specs: { 'Pantalla': '55" LED', 'Resolución': '3840x2160 4K', 'HDR': 'HDR10+', 'Smart TV': 'Tizen OS', 'HDMI': '3 puertos', 'Audio': '20W Dolby Digital' }, badge: 'new' },
+            { id: 2, cat: 'electronica', name: 'Audífonos Bluetooth ANC Pro', price: 349.99, img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop', desc: 'Audífonos inalámbricos premium con cancelación de ruido activa, sonido Hi-Fi, 30 horas de batería y almohadillas de memory foam ultra cómodas.', specs: { 'Tipo': 'Over-ear', 'ANC': 'Cancelación Activa', 'Batería': '30 horas', 'Bluetooth': '5.3', 'Driver': '40mm', 'Peso': '250g' } },
+            { id: 3, cat: 'electronica', name: 'Bocina Portátil Bluetooth', price: 599.99, img: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=300&fit=crop', desc: 'Bocina portátil resistente al agua IPX7, sonido 360°, batería de 20 horas y luces LED RGB. El compañero perfecto para tus aventuras.', specs: { 'Potencia': '30W', 'Batería': '20 horas', 'Resistencia': 'IPX7', 'Bluetooth': '5.1', 'LED': 'RGB', 'Peso': '960g' } },
+            { id: 4, cat: 'electronica', name: 'Cámara de Seguridad WiFi 2K', price: 449.99, img: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=400&h=300&fit=crop', desc: 'Cámara inteligente con visión nocturna IR, detección de movimiento IA y audio bidireccional. Monitorea tu hogar 24/7 desde tu celular.', specs: { 'Resolución': '2K 2304x1296', 'Visión Nocturna': '10m', 'Almacenamiento': 'SD/Nube', 'Audio': 'Bidireccional', 'App': 'iOS/Android', 'Ángulo': '130°' } },
+            { id: 5, cat: 'electronica', name: 'Drone 4K GPS Profesional', price: 2999.99, img: 'https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?w=400&h=300&fit=crop', desc: 'Drone con cámara 4K estabilizada con gimbal 3 ejes, GPS, 30 min de vuelo y modos inteligentes para tomas cinematográficas impresionantes.', specs: { 'Cámara': '4K/60fps', 'Vuelo': '30 min', 'Alcance': '5 km', 'GPS': 'Sí', 'Peso': '550g', 'Gimbal': '3 ejes' }, badge: 'new' },
+            { id: 6, cat: 'electronica', name: 'Proyector LED Full HD', price: 1899.99, img: 'https://images.unsplash.com/photo-1626379953822-baec19c3accd?w=400&h=300&fit=crop', desc: 'Proyector portátil Full HD nativo con 5000 lúmenes. Pantalla de hasta 200 pulgadas para disfrutar del cine en casa con la familia.', specs: { 'Resolución': '1920x1080', 'Brillo': '5000 lm', 'Contraste': '10000:1', 'Pantalla': 'Hasta 200"', 'Sonido': 'Altavoces 2x5W', 'Puertos': 'HDMI, USB' } },
+            { id: 7, cat: 'electronica', name: 'Smartwatch GPS Deportivo', price: 799.99, img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop', desc: 'Reloj inteligente con GPS, monitor cardíaco, SpO2 y más de 100 modos deportivos. Pantalla AMOLED brillante y batería de 14 días.', specs: { 'Pantalla': '1.4" AMOLED', 'GPS': 'Integrado', 'Batería': '14 días', 'Sensores': 'FC, SpO2', 'Resistencia': '5ATM', 'Deportes': '100+' } },
+            { id: 8, cat: 'electronica', name: 'Barra de Sonido Dolby Atmos', price: 1299.99, img: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400&h=300&fit=crop', desc: 'Barra de sonido premium con subwoofer inalámbrico, Dolby Atmos y 300W para una experiencia de audio envolvente como en el cine.', specs: { 'Potencia': '300W', 'Canales': '2.1', 'Sub': 'Inalámbrico', 'Dolby': 'Atmos', 'Bluetooth': '5.0', 'HDMI': 'eARC' } },
+            { id: 9, cat: 'electronica', name: 'Earbuds Inalámbricos ANC', price: 249.99, img: 'https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=400&h=300&fit=crop', desc: 'Auriculares true wireless con ANC, 8h de batería más 24h con estuche, diseño ergonómico y sonido cristalino para tu día a día.', specs: { 'Tipo': 'In-ear TWS', 'ANC': 'Sí', 'Batería': '8h + 24h estuche', 'Bluetooth': '5.3', 'Resistencia': 'IPX5', 'Carga': 'USB-C + Inalámbrica' } },
+            { id: 10, cat: 'electronica', name: 'Tablet Android 10.9"', price: 2499.99, img: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=300&fit=crop', desc: 'Tablet con pantalla 2K de 10.9 pulgadas, procesador octa-core, 6GB RAM, 128GB almacenamiento y soporte para stylus digital.', specs: { 'Pantalla': '10.9" 2K', 'Procesador': 'Octa-core', 'RAM': '6 GB', 'Almacenamiento': '128 GB', 'Batería': '8600 mAh', 'Cámara': '13MP + 8MP' } },
+            { id: 11, cat: 'electronica', name: 'Cargador Solar Portátil 25W', price: 399.99, img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&h=300&fit=crop', desc: 'Panel solar plegable de 25W con 2 puertos USB, ideal para camping, senderismo y emergencias. Carga rápida con energía solar.', specs: { 'Potencia': '25W', 'Puertos': '2x USB', 'Eficiencia': '23%', 'Plegable': 'Sí', 'Peso': '680g', 'Resistencia': 'IPX4' } },
+            { id: 12, cat: 'electronica', name: 'Radio FM/Bluetooth Retro', price: 299.99, img: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop', desc: 'Radio con diseño retro vintage, recepción FM/AM, Bluetooth 5.0, altavoz de madera con sonido cálido y batería recargable.', specs: { 'Radio': 'FM/AM', 'Bluetooth': '5.0', 'Batería': '12 horas', 'Potencia': '10W', 'Material': 'Madera', 'USB': 'Carga + Reproducción' } },
+
+            // === HOGAR (10) ===
+            { id: 13, cat: 'hogar', name: 'Aspiradora Robot Inteligente', price: 2499.99, img: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop', desc: 'Robot aspirador con mapeo láser LIDAR, succión 4000Pa, vaciado automático y control por voz. Tu hogar limpio sin esfuerzo.', specs: { 'Succión': '4000 Pa', 'Navegación': 'LIDAR', 'Batería': '180 min', 'Capacidad': '400ml', 'Control': 'App/Voz', 'Mopeo': 'Sí' }, badge: 'new' },
+            { id: 14, cat: 'hogar', name: 'Purificador de Aire HEPA', price: 1599.99, img: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&h=300&fit=crop', desc: 'Purificador con filtro True HEPA H13, sensor PM2.5, modo nocturno ultra silencioso y cobertura para habitaciones de hasta 50m².', specs: { 'Filtro': 'HEPA H13', 'Cobertura': '50 m²', 'CADR': '350 m³/h', 'Sensor': 'PM2.5', 'Modos': 'Auto/Noche', 'Ruido': '<20dB' } },
+            { id: 15, cat: 'hogar', name: 'Humidificador Ultrasónico 5L', price: 399.99, img: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&h=300&fit=crop', desc: 'Humidificador de niebla fría con tanque de 5L, aromaterapia, temporizador y control remoto. Ambiente fresco y saludable.', specs: { 'Capacidad': '5L', 'Cobertura': '40 m²', 'Tipo': 'Ultrasónico', 'Aromaterapia': 'Sí', 'Timer': '1-12h', 'Ruido': '<30dB' } },
+            { id: 16, cat: 'hogar', name: 'Lámpara LED Inteligente RGB', price: 249.99, img: 'https://images.unsplash.com/photo-1507473885765-e6ed057ab3d0?w=400&h=300&fit=crop', desc: 'Lámpara de mesa inteligente con 16M de colores RGB, control por app y voz, regulable y programable para crear ambientes únicos.', specs: { 'Colores': '16 millones', 'Potencia': '12W', 'Control': 'App/Voz', 'Compatible': 'Alexa, Google', 'Regulable': 'Sí', 'Vida': '25,000h' } },
+            { id: 17, cat: 'hogar', name: 'Ventilador de Torre Digital', price: 699.99, img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=300&fit=crop', desc: 'Ventilador de torre ultra silencioso con pantalla LED, control remoto, 3 velocidades, temporizador 12h y oscilación 90°.', specs: { 'Altura': '110 cm', 'Velocidades': '3', 'Timer': '12h', 'Control': 'Remoto', 'Oscilación': '90°', 'Ruido': '<45dB' } },
+            { id: 18, cat: 'hogar', name: 'Set Toallas Algodón Egipcio', price: 299.99, img: 'https://images.unsplash.com/photo-1600369671236-e74521d4b6ad?w=400&h=300&fit=crop', desc: 'Set de 6 toallas de lujo en algodón egipcio 600 GSM, ultra suaves y absorbentes. Incluye toallas de baño, mano y rostro.', specs: { 'Material': 'Algodón Egipcio', 'GSM': '600', 'Piezas': '6', 'Color': 'Blanco/Gris', 'Lavable': 'Máquina', 'Secadora': 'Sí' } },
+            { id: 19, cat: 'hogar', name: 'Difusor de Aromas 500ml', price: 189.99, img: 'https://images.unsplash.com/photo-1602928321679-560bb453f190?w=400&h=300&fit=crop', desc: 'Difusor de aceites esenciales con luz LED ambiental de 7 colores, 500ml, temporizador y apagado automático. Relajación garantizada.', specs: { 'Capacidad': '500ml', 'LED': '7 colores', 'Timer': '1/3/6h', 'Cobertura': '30 m²', 'Modo': 'Continuo/Intermitente', 'Ruido': '<25dB' } },
+            { id: 20, cat: 'hogar', name: 'Báscula Digital Inteligente', price: 349.99, img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=300&fit=crop', desc: 'Báscula digital con 13 métricas corporales, Bluetooth, app de seguimiento, pantalla LED y superficie de vidrio templado.', specs: { 'Métricas': '13 (peso, IMC, grasa, músculo)', 'Bluetooth': 'Sí', 'App': 'iOS/Android', 'Pantalla': 'LED', 'Material': 'Vidrio templado', 'Carga': 'USB-C' } },
+            { id: 21, cat: 'hogar', name: 'Cortinas Blackout Térmicas', price: 449.99, img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=400&h=300&fit=crop', desc: 'Par de cortinas blackout que bloquean el 99% de la luz, aislamiento térmico, reducción de ruido. Tela premium lavable.', specs: { 'Piezas': '2', 'Tamaño': '140x250 cm c/u', 'Blackout': '99%', 'Aislamiento': 'Térmico', 'Material': 'Poliéster', 'Lavable': 'Máquina' } },
+            { id: 22, cat: 'hogar', name: 'Organizador de Closet Modular', price: 549.99, img: 'https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=400&h=300&fit=crop', desc: 'Sistema organizador modular para closet con barras, estantes y cajones ajustables. Maximiza el espacio de tu armario.', specs: { 'Módulos': '6', 'Material': 'Metal + Tela', 'Ajustable': 'Sí', 'Instalación': 'Sin herramientas', 'Color': 'Gris/Negro', 'Carga': '50kg total' } },
+
+            // === COMPUTACIÓN (10) ===
+            { id: 23, cat: 'computacion', name: 'Laptop Gamer RTX 4060 15.6"', price: 12999.99, img: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop', desc: 'Laptop de alto rendimiento con Intel i7-13700H, RTX 4060 8GB, 16GB DDR5, SSD 512GB y pantalla FHD 144Hz. Domina cualquier juego.', specs: { 'CPU': 'Intel i7-13700H', 'GPU': 'RTX 4060 8GB', 'RAM': '16 GB DDR5', 'SSD': '512 GB NVMe', 'Pantalla': '15.6" FHD 144Hz', 'SO': 'Windows 11' }, badge: 'new' },
+            { id: 24, cat: 'computacion', name: 'Monitor Curvo 27" 165Hz QHD', price: 3499.99, img: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&h=300&fit=crop', desc: 'Monitor gaming curvo VA de 27" con resolución QHD, 165Hz, 1ms respuesta y HDR400. Colores vibrantes y negros profundos.', specs: { 'Tamaño': '27"', 'Resolución': '2560x1440 QHD', 'Panel': 'VA Curvo', 'Tasa': '165Hz', 'Respuesta': '1ms', 'HDR': 'HDR400' } },
+            { id: 25, cat: 'computacion', name: 'Teclado Mecánico RGB Cherry MX', price: 599.99, img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=300&fit=crop', desc: 'Teclado mecánico con switches Cherry MX Red, RGB por tecla, marco de aluminio y cable USB-C desmontable premium.', specs: { 'Switches': 'Cherry MX Red', 'RGB': 'Por tecla', 'Layout': 'Full Size', 'Material': 'Aluminio + PBT', 'Cable': 'USB-C desmontable', 'N-Key': 'Rollover completo' } },
+            { id: 26, cat: 'computacion', name: 'Mouse Gamer 25000 DPI', price: 449.99, img: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=300&fit=crop', desc: 'Mouse gaming con sensor óptico 25000 DPI, 7 botones programables y peso ajustable para precisión quirúrgica en cada partida.', specs: { 'Sensor': 'Óptico 25000 DPI', 'Botones': '7 programables', 'Peso': '80-95g ajustable', 'Polling': '1000 Hz', 'Cable': 'Paracord 1.8m', 'RGB': 'Sí' } },
+            { id: 27, cat: 'computacion', name: 'Webcam 4K Pro Streaming', price: 899.99, img: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&h=300&fit=crop', desc: 'Webcam profesional 4K con autofocus, doble micrófono con cancelación de ruido y corrección de iluminación automática.', specs: { 'Resolución': '4K/30fps', 'Autofocus': 'Sí', 'FOV': '90°', 'Mic': 'Dual + Cancelación', 'Montaje': 'Clip/Trípode', 'USB': '3.0' } },
+            { id: 28, cat: 'computacion', name: 'SSD NVMe Gen4 1TB', price: 999.99, img: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&h=300&fit=crop', desc: 'Disco sólido NVMe PCIe Gen4 con velocidades de lectura de 7000 MB/s. Rendimiento extremo para gaming y productividad.', specs: { 'Capacidad': '1 TB', 'Interfaz': 'PCIe Gen4', 'Lectura': '7000 MB/s', 'Escritura': '5500 MB/s', 'TBW': '600 TB', 'DRAM': 'Sí' } },
+            { id: 29, cat: 'computacion', name: 'RAM DDR5 32GB 6000MHz', price: 1299.99, img: 'https://images.unsplash.com/photo-1562976540-1502c2145186?w=400&h=300&fit=crop', desc: 'Kit de memoria DDR5 32GB (2x16GB) a 6000MHz, disipador de aluminio y perfiles XMP 3.0 para overclocking fácil.', specs: { 'Capacidad': '32 GB (2x16)', 'Tipo': 'DDR5', 'Velocidad': '6000 MHz', 'CL': '36', 'XMP': '3.0', 'Voltaje': '1.35V' } },
+            { id: 30, cat: 'computacion', name: 'Laptop Ultrabook 14" FHD', price: 7999.99, img: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=300&fit=crop', desc: 'Ultrabook premium de 14", ultra delgado y ligero (1.2kg). Intel i5, 16GB RAM, 512GB SSD y batería de todo el día.', specs: { 'CPU': 'Intel i5-1340P', 'RAM': '16 GB', 'SSD': '512 GB', 'Pantalla': '14" FHD IPS', 'Batería': '12 horas', 'Peso': '1.2 kg' } },
+            { id: 31, cat: 'computacion', name: 'Mousepad XXL RGB Gaming', price: 249.99, img: 'https://images.unsplash.com/photo-1616588589676-62b3d4ff6e04?w=400&h=300&fit=crop', desc: 'Mousepad extendido XXL con iluminación RGB en el borde, superficie de microtejido y base antideslizante de goma natural.', specs: { 'Tamaño': '900x400mm', 'Grosor': '4mm', 'RGB': '12 modos', 'Superficie': 'Microtejido', 'Base': 'Goma natural', 'Cable': 'USB 1.8m' } },
+            { id: 32, cat: 'computacion', name: 'Hub USB-C 9 en 1', price: 449.99, img: 'https://images.unsplash.com/photo-1625842268584-8f3296236761?w=400&h=300&fit=crop', desc: 'Hub multipuerto USB-C con HDMI 4K, 3x USB 3.0, lector SD, Ethernet Gigabit y carga PD 100W. Todo en un dispositivo compacto.', specs: { 'Puertos': '9 en 1', 'HDMI': '4K@60Hz', 'USB': '3x USB 3.0', 'SD': 'SD + MicroSD', 'Ethernet': 'Gigabit', 'PD': '100W Pass-through' } },
+
+            // === ACCESORIOS (10) ===
+            { id: 33, cat: 'accesorios', name: 'Funda iPhone Premium MagSafe', price: 149.99, img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&h=300&fit=crop', desc: 'Funda protectora premium con protección militar MIL-STD, MagSafe compatible, transparente anti-amarillamiento y bordes reforzados.', specs: { 'Compatibilidad': 'iPhone 15/Pro', 'Protección': 'MIL-STD-810G', 'MagSafe': 'Sí', 'Material': 'TPU + PC', 'Anti-amarillamiento': 'Sí', 'Grosor': '1.5mm' } },
+            { id: 34, cat: 'accesorios', name: 'Cargador Inalámbrico 3 en 1', price: 399.99, img: 'https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?w=400&h=300&fit=crop', desc: 'Estación de carga 3 en 1 para teléfono, reloj y audífonos. Carga rápida 15W, diseño elegante con indicadores LED.', specs: { 'Potencia': '15W', 'Dispositivos': '3 simultáneos', 'Protocolo': 'Qi', 'LED': 'Indicadores', 'Base': 'Antideslizante', 'Cable': 'USB-C 1.5m' }, badge: 'new' },
+            { id: 35, cat: 'accesorios', name: 'Power Bank 20000mAh 65W', price: 349.99, img: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&h=300&fit=crop', desc: 'Batería portátil de 20000mAh con carga rápida 65W PD, display OLED y 3 puertos. Carga tu laptop y teléfono simultáneamente.', specs: { 'Capacidad': '20000 mAh', 'PD': '65W', 'Puertos': '2 USB-C + 1 USB-A', 'Display': 'OLED', 'Peso': '350g', 'Cargas': '≈4 iPhone' } },
+            { id: 36, cat: 'accesorios', name: 'Soporte Laptop Ajustable', price: 299.99, img: 'https://images.unsplash.com/photo-1527443060795-0402a18106c2?w=400&h=300&fit=crop', desc: 'Soporte ergonómico de aluminio para laptop con altura ajustable, plegable y compatible con laptops de 10 a 17 pulgadas.', specs: { 'Material': 'Aluminio', 'Ajuste': '6 alturas', 'Compatible': '10-17"', 'Plegable': 'Sí', 'Peso': '280g', 'Carga máx': '10 kg' } },
+            { id: 37, cat: 'accesorios', name: 'Cable USB-C 100W 2m', price: 79.99, img: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&h=300&fit=crop', desc: 'Cable USB-C premium trenzado de nylon, carga rápida 100W PD, transferencia 10Gbps y salida de video 4K.', specs: { 'Largo': '2 metros', 'Material': 'Nylon trenzado', 'Carga': '100W PD', 'Datos': '10 Gbps', 'Video': '4K@60Hz', 'Certificación': 'USB-IF' } },
+            { id: 38, cat: 'accesorios', name: 'Soporte Celular Auto Magnético', price: 129.99, img: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop', desc: 'Soporte magnético ultra fuerte con montaje en ventilación, rotación 360° y compatibilidad universal. Instalación en segundos.', specs: { 'Montaje': 'Ventilación', 'Tipo': 'Magnético N52', 'Rotación': '360°', 'Compatible': 'Universal', 'Material': 'Aluminio', 'Peso': '42g' } },
+            { id: 39, cat: 'accesorios', name: 'Protector Pantalla Cristal Templado', price: 49.99, img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&h=300&fit=crop', desc: 'Protector de cristal templado 9H, anti-huellas, transparencia HD y kit de instalación fácil. Protección total para tu pantalla.', specs: { 'Dureza': '9H', 'Grosor': '0.33mm', 'Transparencia': '99.9%', 'Anti-huellas': 'Sí', 'Bordes': '2.5D', 'Incluye': 'Kit instalación' } },
+            { id: 40, cat: 'accesorios', name: 'Trípode Flexible Profesional', price: 199.99, img: 'https://images.unsplash.com/photo-1617005082133-548c4dd27f35?w=400&h=300&fit=crop', desc: 'Trípode flexible con patas articuladas, soporte para celular y cámara, control remoto Bluetooth para selfies y videos.', specs: { 'Patas': 'Flexibles', 'Compatibilidad': 'Celular + Cámara', 'Control': 'Bluetooth', 'Altura': '30 cm', 'Material': 'ABS + Aluminio', 'Carga': '1 kg' } },
+            { id: 41, cat: 'accesorios', name: 'Lente Clip-On 3 en 1 Celular', price: 159.99, img: 'https://images.unsplash.com/photo-1606986628253-e79a5c4c9fa3?w=400&h=300&fit=crop', desc: 'Kit de lentes clip-on para celular: gran angular 120°, macro 15X y ojo de pez 180°. Calidad óptica profesional.', specs: { 'Lentes': '3 (Angular, Macro, Fisheye)', 'Gran Angular': '120°', 'Macro': '15X', 'Fisheye': '180°', 'Material': 'Aluminio + Vidrio', 'Compatible': 'Universal' } },
+            { id: 42, cat: 'accesorios', name: 'Organizador de Cables Escritorio', price: 89.99, img: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop', desc: 'Organizador de cables de silicona premium con 5 ranuras, base adhesiva 3M y diseño minimalista para mantener tu escritorio ordenado.', specs: { 'Ranuras': '5', 'Adhesivo': '3M', 'Material': 'Silicona', 'Color': 'Blanco/Negro', 'Tamaño': '12x3 cm', 'Lavable': 'Sí' } },
+
+            // === MUEBLES (10) ===
+            { id: 43, cat: 'muebles', name: 'Escritorio Gaming LED RGB', price: 2499.99, img: 'https://images.unsplash.com/photo-1616627577385-5c0c4dab60cc?w=400&h=300&fit=crop', desc: 'Escritorio gamer de 140cm con luces LED RGB, superficie de fibra de carbono, organizador de cables y soporte para audífonos.', specs: { 'Ancho': '140 cm', 'Profundidad': '60 cm', 'Altura': '75 cm', 'Material': 'Acero + MDF', 'LED': 'RGB', 'Carga': '100 kg' } },
+            { id: 44, cat: 'muebles', name: 'Silla Ergonómica Premium', price: 3999.99, img: 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=400&h=300&fit=crop', desc: 'Silla de oficina ergonómica con soporte lumbar ajustable, reposacabezas 4D, malla transpirable y base de aluminio pulido.', specs: { 'Lumbar': 'Ajustable', 'Brazos': '4D', 'Malla': 'Transpirable', 'Base': 'Aluminio', 'Carga': '150 kg', 'Reclinación': '135°' }, badge: 'new' },
+            { id: 45, cat: 'muebles', name: 'Estante Industrial 5 Niveles', price: 899.99, img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop', desc: 'Estante de diseño industrial con madera natural y estructura de metal negro. 5 niveles amplios para sala u oficina.', specs: { 'Niveles': '5', 'Material': 'Madera + Metal', 'Alto': '180 cm', 'Ancho': '80 cm', 'Profundidad': '30 cm', 'Carga/nivel': '20 kg' } },
+            { id: 46, cat: 'muebles', name: 'Mesa de Centro Vidrio Templado', price: 1299.99, img: 'https://images.unsplash.com/photo-1618220179428-22790b461013?w=400&h=300&fit=crop', desc: 'Mesa de centro minimalista con tapa de vidrio templado 8mm y base de acero inoxidable dorado. Elegancia para tu sala.', specs: { 'Tapa': 'Vidrio 8mm', 'Base': 'Acero Inox.', 'Tamaño': '120x60 cm', 'Altura': '45 cm', 'Color': 'Dorado/Transparente', 'Carga': '30 kg' } },
+            { id: 47, cat: 'muebles', name: 'Sofá Cama 3 Plazas', price: 4499.99, img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop', desc: 'Sofá cama convertible de 3 plazas, tela impermeable premium, almacenamiento integrado y mecanismo click-clack súper fácil.', specs: { 'Plazas': '3', 'Material': 'Tela Impermeable', 'Cama': '190x130 cm', 'Almacenaje': 'Sí', 'Relleno': 'Espuma HD', 'Mecanismo': 'Click-clack' } },
+            { id: 48, cat: 'muebles', name: 'Escritorio Esquinero en L', price: 1899.99, img: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=400&h=300&fit=crop', desc: 'Escritorio en L de madera con estructura de metal, bandeja para teclado, repisa superior y espacio para dos monitores.', specs: { 'Forma': 'L', 'Material': 'MDF + Metal', 'Tamaño': '160x120 cm', 'Altura': '75 cm', 'Repisa': 'Superior', 'Carga': '80 kg' } },
+            { id: 49, cat: 'muebles', name: 'Librero Moderno 6 Espacios', price: 1599.99, img: 'https://images.unsplash.com/photo-1594620302200-9a762244a156?w=400&h=300&fit=crop', desc: 'Librero de diseño moderno con 6 espacios abiertos y 2 puertas inferiores, acabado en madera walnut y patas de metal.', specs: { 'Espacios': '6 + 2 cerrados', 'Material': 'MDF + Metal', 'Alto': '180 cm', 'Ancho': '90 cm', 'Acabado': 'Walnut', 'Carga': '60 kg' } },
+            { id: 50, cat: 'muebles', name: 'Silla Gamer Reclinable 180°', price: 2999.99, img: 'https://images.unsplash.com/photo-1616627577385-5c0c4dab60cc?w=400&h=300&fit=crop', desc: 'Silla gamer con cuero PU premium, reclinación completa 180°, reposabrazos 3D, cojines lumbar y cervical incluidos.', specs: { 'Material': 'Cuero PU', 'Reclinación': '90-180°', 'Brazos': '3D', 'Cojines': 'Lumbar + Cervical', 'Carga': '150 kg', 'Base': 'Acero + Nylon' } },
+            { id: 51, cat: 'muebles', name: 'Velador/Mesita de Noche', price: 599.99, img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop', desc: 'Mesita de noche moderna con 2 cajones, superficie de mármol artificial y patas de metal dorado. Elegante y funcional.', specs: { 'Cajones': '2', 'Material': 'MDF + Mármol artificial', 'Patas': 'Metal dorado', 'Alto': '55 cm', 'Ancho': '45 cm', 'Carga': '15 kg' } },
+            { id: 52, cat: 'muebles', name: 'Rack TV Flotante 140cm', price: 1199.99, img: 'https://images.unsplash.com/photo-1618220179428-22790b461013?w=400&h=300&fit=crop', desc: 'Rack flotante para TV de hasta 65", con repisa, organizador de cables integrado y acabado en madera natural.', specs: { 'Ancho': '140 cm', 'TV máx': '65"', 'Material': 'MDF', 'Montaje': 'Pared', 'Carga': '40 kg', 'Acabado': 'Roble Natural' } },
+
+            // === COCINA (10) ===
+            { id: 53, cat: 'cocina', name: 'Licuadora Profesional 1200W', price: 799.99, img: 'https://images.unsplash.com/photo-1570222094-50d82987b3f0?w=400&h=300&fit=crop', desc: 'Licuadora de alto rendimiento 1200W, vaso de tritán 2L irrompible, 10 velocidades y cuchillas de acero inoxidable de 6 puntas.', specs: { 'Potencia': '1200W', 'Vaso': '2L Tritán', 'Cuchillas': 'Acero 6 puntas', 'Velocidades': '10 + Pulse', 'Base': 'Anti-deslizante', 'Libre de BPA': 'Sí' } },
+            { id: 54, cat: 'cocina', name: 'Horno Eléctrico Convección 45L', price: 1299.99, img: 'https://images.unsplash.com/photo-1585515320754-faa1ca75d992?w=400&h=300&fit=crop', desc: 'Horno eléctrico de 45L con convección, 12 funciones, temporizador digital y luz interior. Cocina como chef profesional.', specs: { 'Capacidad': '45L', 'Potencia': '2000W', 'Funciones': '12', 'Convección': 'Sí', 'Timer': 'Digital 120min', 'Temp.': '100-250°C' } },
+            { id: 55, cat: 'cocina', name: 'Cafetera Espresso Automática', price: 2999.99, img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop', desc: 'Cafetera espresso con molinillo cónico integrado, espumador automático y pantalla táctil. 8 bebidas preprogramadas a un toque.', specs: { 'Presión': '15 bares', 'Molinillo': 'Cónico', 'Espumador': 'Automático', 'Depósito': '1.8L', 'Pantalla': 'Táctil', 'Programas': '8 bebidas' }, badge: 'new' },
+            { id: 56, cat: 'cocina', name: 'Freidora de Aire Digital 5.5L', price: 899.99, img: 'https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&h=300&fit=crop', desc: 'Freidora de aire con 8 programas, pantalla táctil, cocción 360° sin aceite. Comida crujiente y saludable en minutos.', specs: { 'Capacidad': '5.5L', 'Potencia': '1700W', 'Programas': '8', 'Temp.': '80-200°C', 'Timer': '60min', 'Pantalla': 'Táctil' } },
+            { id: 57, cat: 'cocina', name: 'Set 8 Cuchillos Acero Alemán', price: 599.99, img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop', desc: 'Set profesional de 8 cuchillos de acero alemán X50CrMoV15 con bloque de bambú. Filo láser duradero y balance perfecto.', specs: { 'Piezas': '8 + Bloque', 'Acero': 'Alemán X50CrMoV15', 'Bloque': 'Bambú', 'Filo': 'Corte Láser', 'Incluye': 'Chef, Pan, Santoku...', 'Lavado': 'Manual' } },
+            { id: 58, cat: 'cocina', name: 'Olla Multiusos 10 en 1', price: 1199.99, img: 'https://images.unsplash.com/photo-1585515320754-faa1ca75d992?w=400&h=300&fit=crop', desc: 'Olla eléctrica multifuncional: presión, arroz, slow cook, vapor, yogurt y más. Temporizador 24h y capacidad de 6L.', specs: { 'Capacidad': '6L', 'Funciones': '10 en 1', 'Potencia': '1000W', 'Presión': '0-80 kPa', 'Timer': '24h', 'Pantalla': 'LED' } },
+            { id: 59, cat: 'cocina', name: 'Batidora de Mano 800W', price: 349.99, img: 'https://images.unsplash.com/photo-1570222094-50d82987b3f0?w=400&h=300&fit=crop', desc: 'Batidora de inmersión 800W con 5 velocidades, turbo y accesorios: batidor, picador y vaso medidor incluidos.', specs: { 'Potencia': '800W', 'Velocidades': '5 + Turbo', 'Accesorios': 'Batidor, Picador, Vaso', 'Cuchilla': 'Acero Inox.', 'Cable': '1.5m', 'Ergonómico': 'Sí' } },
+            { id: 60, cat: 'cocina', name: 'Tostadora 4 Rebanadas Digital', price: 449.99, img: 'https://images.unsplash.com/photo-1585515320754-faa1ca75d992?w=400&h=300&fit=crop', desc: 'Tostadora de 4 rebanadas con 7 niveles de tostado, pantalla LED, función descongelar y bandeja recogemigas extraíble.', specs: { 'Rebanadas': '4', 'Niveles': '7', 'Funciones': 'Tostar, Descongelar, Recalentar', 'Pantalla': 'LED', 'Bandeja': 'Extraíble', 'Potencia': '1500W' } },
+            { id: 61, cat: 'cocina', name: 'Hervidor Eléctrico 1.7L', price: 299.99, img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop', desc: 'Hervidor de agua de 1.7L en acero inoxidable con control de temperatura, mantener caliente y base giratoria 360°.', specs: { 'Capacidad': '1.7L', 'Material': 'Acero Inox.', 'Temp.': '40-100°C', 'Potencia': '1850W', 'Base': '360°', 'Mantener caliente': '30min' } },
+            { id: 62, cat: 'cocina', name: 'Waflera Doble Antiadherente', price: 349.99, img: 'https://images.unsplash.com/photo-1570222094-50d82987b3f0?w=400&h=300&fit=crop', desc: 'Waflera doble con placas antiadherentes profundas, indicador LED de temperatura y diseño compacto para guardado vertical.', specs: { 'Placas': '2 (doble)', 'Antiadherente': 'Sí', 'LED': 'Indicador', 'Potencia': '1200W', 'Almacenaje': 'Vertical', 'Limpieza': 'Fácil' } },
+
+            // === VIDEOJUEGOS (10) ===
+            { id: 63, cat: 'videojuegos', name: 'PlayStation 5 Slim 1TB', price: 5499.99, img: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&h=300&fit=crop', desc: 'PS5 Slim con lector de disco, 1TB SSD, ray tracing, audio 3D Tempest y el revolucionario DualSense. Gaming de nueva generación.', specs: { 'SSD': '1 TB', 'GPU': 'RDNA 2 Ray Tracing', 'CPU': 'Zen 2, 8 núcleos', 'RAM': '16 GB GDDR6', 'Resolución': '4K/120fps', 'Audio': 'Tempest 3D' }, badge: 'new' },
+            { id: 64, cat: 'videojuegos', name: 'Xbox Controller Elite Series 2', price: 1799.99, img: 'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=400&h=300&fit=crop', desc: 'Control Elite Series 2 con paletas traseras, gatillos ajustables (3 posiciones), 40h de batería y estuche incluido.', specs: { 'Conexión': 'Bluetooth + USB-C', 'Batería': '40 horas', 'Paletas': '4 traseras', 'Gatillos': '3 posiciones', 'Estuche': 'Incluido', 'Compatible': 'Xbox/PC' } },
+            { id: 65, cat: 'videojuegos', name: 'Nintendo Switch OLED 64GB', price: 3999.99, img: 'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=400&h=300&fit=crop', desc: 'Switch OLED con pantalla de 7" vibrante, dock con ethernet, 64GB y altavoces mejorados. Juega en casa o donde quieras.', specs: { 'Pantalla': '7" OLED', 'Storage': '64 GB', 'Modos': 'TV, Portátil, Mesa', 'Batería': '4.5-9 horas', 'Audio': 'Mejorado', 'Dock': 'Ethernet' } },
+            { id: 66, cat: 'videojuegos', name: 'Headset Gamer 7.1 Surround', price: 699.99, img: 'https://images.unsplash.com/photo-1599669454699-c70ebb391bb5?w=400&h=300&fit=crop', desc: 'Audífonos gaming con sonido envolvente 7.1, mic retráctil con cancelación, memory foam y driver de 50mm.', specs: { 'Audio': '7.1 Virtual', 'Driver': '50mm', 'Mic': 'Retráctil + ANC', 'Almohadillas': 'Memory Foam', 'Conector': 'USB + 3.5mm', 'Peso': '280g' } },
+            { id: 67, cat: 'videojuegos', name: 'Volante Carreras Force Feedback', price: 2499.99, img: 'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=400&h=300&fit=crop', desc: 'Volante de carreras con force feedback dual, pedales 3 ejes, rotación 900° y cambio con paletas. Compatible PC y consolas.', specs: { 'Force Feedback': 'Doble Motor', 'Rotación': '900°', 'Pedales': '3 ejes', 'Compatible': 'PC, PS4/5, Xbox', 'Cambio': 'Paletas + Palanca', 'Material': 'Cuero/Aluminio' } },
+            { id: 68, cat: 'videojuegos', name: 'Tarjeta PlayStation Store Q500', price: 500.00, img: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&h=300&fit=crop', desc: 'Tarjeta de regalo PlayStation Store de Q500. Compra juegos, DLCs, suscripciones y más desde la PlayStation Store digital.', specs: { 'Valor': 'Q500', 'Plataforma': 'PlayStation Store', 'Tipo': 'Digital', 'Uso': 'Juegos, DLC, PS Plus', 'Región': 'Latam', 'Entrega': 'Código digital' } },
+            { id: 69, cat: 'videojuegos', name: 'Capture Card 4K USB 3.0', price: 899.99, img: 'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=400&h=300&fit=crop', desc: 'Capturadora de video 4K USB 3.0 para streaming, compatible con OBS, conecta consolas y PC. Latencia ultra baja.', specs: { 'Captura': '4K/30fps', 'Passthrough': '4K/60fps', 'USB': '3.0', 'Compatible': 'OBS, Streamlabs', 'Latencia': 'Ultra baja', 'Plug&Play': 'Sí' } },
+            { id: 70, cat: 'videojuegos', name: 'Base Carga DualSense 2 Controles', price: 349.99, img: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&h=300&fit=crop', desc: 'Estación de carga oficial para 2 controles DualSense, indicadores LED, carga rápida y diseño compacto premium.', specs: { 'Controles': '2 simultáneos', 'LED': 'Indicadores', 'Carga': 'Rápida', 'Compatible': 'DualSense PS5', 'Diseño': 'Compacto', 'Cable': 'USB-C incluido' } },
+            { id: 71, cat: 'videojuegos', name: 'Arcade Stick Pro Fighting', price: 1299.99, img: 'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=400&h=300&fit=crop', desc: 'Arcade stick profesional con botones Sanwa, palanca tipo bola, compatible con PC, PS y Switch. Para los verdaderos luchadores.', specs: { 'Botones': 'Sanwa Denshi', 'Palanca': 'Tipo bola JLF', 'Compatible': 'PC, PS4/5, Switch', 'Cable': '3m USB', 'Material': 'Metal + Plástico', 'Peso': '2.2 kg' } },
+            { id: 72, cat: 'videojuegos', name: 'Soporte Pared Consolas', price: 199.99, img: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&h=300&fit=crop', desc: 'Soporte de pared universal para consolas con gestión de cables, compatible con PS5, Xbox Series y Switch dock.', specs: { 'Compatible': 'PS5, Xbox, Switch', 'Montaje': 'Pared', 'Material': 'Acero', 'Cables': 'Gestión integrada', 'Carga': '10 kg', 'Incluye': 'Tornillos + guía' } },
+
+            // === ROPA (10) ===
+            { id: 73, cat: 'ropa', name: 'Camiseta Deportiva Dri-Fit', price: 199.99, img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop', desc: 'Camiseta deportiva con tecnología Dri-Fit que absorbe la humedad, tejido ligero y transpirable. Ideal para entrenamiento.', specs: { 'Material': 'Poliéster Dri-Fit', 'Tallas': 'S-XXL', 'Cuidado': 'Lavable máquina', 'Tipo': 'Ajuste regular', 'Tecnología': 'Anti-humedad', 'Color': 'Varios' } },
+            { id: 74, cat: 'ropa', name: 'Sudadera Hoodie Algodón Orgánico', price: 449.99, img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=300&fit=crop', desc: 'Hoodie premium de algodón orgánico, forro polar interior, bolsillo canguro y acabado anti-pilling. Máximo confort.', specs: { 'Material': 'Algodón Orgánico', 'Interior': 'Forro Polar', 'Tallas': 'S-XL', 'Bolsillo': 'Canguro', 'Capucha': 'Ajustable', 'GSM': '350' }, badge: 'new' },
+            { id: 75, cat: 'ropa', name: 'Pantalón Jogger Slim Fit', price: 349.99, img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=300&fit=crop', desc: 'Jogger de corte slim con tela elástica, cintura con cordón y bolsillos con cierre. Versátil para deporte o casual.', specs: { 'Material': 'Algodón + Elastano', 'Corte': 'Slim Fit', 'Cintura': 'Cordón', 'Bolsillos': 'Laterales + Trasero', 'Tallas': 'S-XL', 'Color': 'Varios' } },
+            { id: 76, cat: 'ropa', name: 'Zapatillas Running Ultralight', price: 899.99, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop', desc: 'Zapatillas ultra ligeras con suela de espuma reactiva y upper de malla transpirable. Solo 230g de comodidad extrema.', specs: { 'Suela': 'Espuma Reactiva', 'Upper': 'Malla', 'Drop': '8mm', 'Peso': '230g', 'Tallas': '38-45', 'Tipo': 'Neutral' } },
+            { id: 77, cat: 'ropa', name: 'Gorra Snapback Urban Style', price: 149.99, img: 'https://images.unsplash.com/photo-1588850561407-ed78c334e67a?w=400&h=300&fit=crop', desc: 'Gorra snapback con visera plana, panel frontal estructurado y cierre ajustable. Bordado premium de alta calidad.', specs: { 'Material': 'Algodón + Poliéster', 'Tipo': 'Snapback', 'Visera': 'Plana', 'Cierre': 'Snap', 'Talla': 'Unitalla', 'Color': 'Varios' } },
+            { id: 78, cat: 'ropa', name: 'Mochila Urbana 30L USB', price: 549.99, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop', desc: 'Mochila urbana de 30L con compartimento acolchado para laptop 15.6", puerto USB externo, impermeable y 8 bolsillos.', specs: { 'Capacidad': '30L', 'Laptop': '15.6"', 'USB': 'Puerto externo', 'Material': 'Nylon Impermeable', 'Bolsillos': '8', 'Peso': '650g' } },
+            { id: 79, cat: 'ropa', name: 'Chaqueta Impermeable Outdoor', price: 699.99, img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=300&fit=crop', desc: 'Chaqueta impermeable con membrana 10K, capucha ajustable, costuras selladas y bolsillos con cierre. Ideal para lluvia y viento.', specs: { 'Membrana': '10K', 'Costuras': 'Selladas', 'Capucha': 'Ajustable', 'Bolsillos': '4 con cierre', 'Tallas': 'S-XXL', 'Peso': '380g' } },
+            { id: 80, cat: 'ropa', name: 'Cinturón Cuero Genuino', price: 199.99, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop', desc: 'Cinturón de cuero genuino con hebilla de acero inoxidable, ancho clásico de 3.5cm y costura reforzada.', specs: { 'Material': 'Cuero Genuino', 'Hebilla': 'Acero Inox.', 'Ancho': '3.5 cm', 'Tallas': 'S-XL', 'Color': 'Negro/Café', 'Costura': 'Reforzada' } },
+            { id: 81, cat: 'ropa', name: 'Calcetines Deportivos 6 Pack', price: 129.99, img: 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=400&h=300&fit=crop', desc: 'Pack de 6 pares de calcetines deportivos con amortiguación, arco reforzado y tejido anti-humedad. Máxima comodidad.', specs: { 'Pares': '6', 'Material': 'Algodón + Nylon', 'Amortiguación': 'Sí', 'Arco': 'Reforzado', 'Anti-humedad': 'Sí', 'Tallas': '38-44' } },
+            { id: 82, cat: 'ropa', name: 'Lentes de Sol Polarizados UV400', price: 299.99, img: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop', desc: 'Lentes polarizados con protección UV400, montura liviana de TR90, incluyen estuche rígido y paño de microfibra.', specs: { 'Protección': 'UV400', 'Polarizados': 'Sí', 'Montura': 'TR90', 'Incluye': 'Estuche + Paño', 'Peso': '28g', 'Estilo': 'Aviador/Cuadrado' } },
+
+            // === HERRAMIENTAS (10) ===
+            { id: 83, cat: 'herramientas', name: 'Taladro Percutor 20V 2 Baterías', price: 799.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Taladro percutor inalámbrico 20V con 2 baterías Li-ion, mandril 13mm, 60Nm de torque y maletín profesional.', specs: { 'Voltaje': '20V', 'Baterías': '2x 2.0Ah', 'Mandril': '13mm', 'Velocidad': '0-1800 RPM', 'Torque': '60 Nm', 'Incluye': 'Maletín' }, badge: 'new' },
+            { id: 84, cat: 'herramientas', name: 'Set Destornilladores 45 Piezas', price: 249.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Kit profesional de 45 destornilladores de precisión con puntas magnéticas intercambiables en estuche de aluminio.', specs: { 'Piezas': '45', 'Puntas': 'Magnéticas', 'Tipos': 'Phillips, Torx, Hex, Plano', 'Material': 'Acero Cr-V', 'Estuche': 'Aluminio', 'Uso': 'Electrónica/Precisión' } },
+            { id: 85, cat: 'herramientas', name: 'Sierra Circular 1500W', price: 1299.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Sierra circular profesional con guía láser, disco 185mm, profundidad ajustable hasta 65mm y base inclinable de aluminio.', specs: { 'Potencia': '1500W', 'Disco': '185mm', 'Profundidad': '65mm', 'RPM': '5500', 'Guía': 'Láser', 'Base': 'Aluminio 45°' } },
+            { id: 86, cat: 'herramientas', name: 'Multímetro Digital True RMS', price: 349.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Multímetro True RMS con pantalla LCD retroiluminada, auto rango, medición V/A/Ω/Hz/°C y categoría CAT III 1000V.', specs: { 'Tipo': 'True RMS', 'Mediciones': 'V, A, Ω, Hz, °C', 'Pantalla': 'LCD Retroiluminada', 'Rango': 'Automático', 'CAT': 'III 1000V', 'Batería': '9V' } },
+            { id: 87, cat: 'herramientas', name: 'Kit Llaves Combinadas 22 Pzs', price: 499.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Kit de 22 llaves combinadas métricas (6-32mm) en acero cromo-vanadio con acabado satinado y organizador enrollable.', specs: { 'Piezas': '22', 'Rango': '6-32mm', 'Material': 'Acero Cr-V', 'Acabado': 'Satinado', 'Organizador': 'Enrollable', 'Norma': 'DIN 3113' } },
+            { id: 88, cat: 'herramientas', name: 'Compresor de Aire 50L', price: 2499.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Compresor profesional de 50L con motor 2.5 HP, presión máxima 8 bar, regulador y conexiones rápidas.', specs: { 'Tanque': '50L', 'Motor': '2.5 HP', 'Presión': '8 bar', 'Caudal': '200 l/min', 'Voltaje': '110V', 'Ruido': '<75dB' } },
+            { id: 89, cat: 'herramientas', name: 'Nivel Láser Autonivelante', price: 599.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Nivel láser de líneas cruzadas con autonivelación, alcance 15m, soporte magnético y batería recargable USB-C.', specs: { 'Líneas': '2 cruzadas', 'Alcance': '15m', 'Precisión': '±3mm/10m', 'Autonivelante': 'Sí', 'Batería': 'USB-C recargable', 'Soporte': 'Magnético' } },
+            { id: 90, cat: 'herramientas', name: 'Pistola de Calor 2000W', price: 399.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Pistola de calor con temperatura regulable (60-600°C), flujo de aire ajustable y 4 boquillas intercambiables.', specs: { 'Potencia': '2000W', 'Temp.': '60-600°C', 'Flujo': '250-500 l/min', 'Boquillas': '4 incluidas', 'Pantalla': 'LCD', 'Protección': 'Sobrecalentamiento' } },
+            { id: 91, cat: 'herramientas', name: 'Set Brocas Titanio 50 Pzs', price: 299.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Set completo de 50 brocas de titanio HSS para metal, madera y concreto. Estuche organizador con cierre rápido.', specs: { 'Piezas': '50', 'Material': 'HSS Titanio', 'Para': 'Metal/Madera/Concreto', 'Rango': '1-10mm', 'Estuche': 'Con índice', 'Durabilidad': '3x más' } },
+            { id: 92, cat: 'herramientas', name: 'Cinta Métrica Láser 40m', price: 249.99, img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop', desc: 'Medidor láser digital con alcance de 40m, cálculo automático de área y volumen, pantalla retroiluminada y perfil compacto.', specs: { 'Alcance': '40m', 'Precisión': '±2mm', 'Funciones': 'Distancia, Área, Volumen', 'Pantalla': 'LCD', 'Batería': 'AAA x2', 'Memoria': '20 mediciones' } },
+
+            // === TECNOLOGÍA INTELIGENTE (10) ===
+            { id: 93, cat: 'smart', name: 'Asistente de Voz con Pantalla 8"', price: 599.99, img: 'https://images.unsplash.com/photo-1543512214-318c7553f230?w=400&h=300&fit=crop', desc: 'Asistente inteligente con pantalla HD 8", cámara 13MP, sonido premium y hub Zigbee integrado para tu hogar inteligente.', specs: { 'Pantalla': '8" HD', 'Cámara': '13MP', 'Audio': '2 altavoces + woofer', 'Asistente': 'Alexa/Google', 'Hub': 'Zigbee', 'Video': 'Videollamadas' } },
+            { id: 94, cat: 'smart', name: 'Foco Inteligente WiFi RGB', price: 89.99, img: 'https://images.unsplash.com/photo-1507473885765-e6ed057ab3d0?w=400&h=300&fit=crop', desc: 'Foco LED inteligente WiFi con 16 millones de colores, regulable, programable y compatible con todos los asistentes de voz.', specs: { 'Potencia': '10W (=75W)', 'Colores': '16M RGB', 'WiFi': '2.4 GHz', 'Compatible': 'Alexa, Google, Siri', 'Vida': '25,000h', 'Rosca': 'E27' } },
+            { id: 95, cat: 'smart', name: 'Cámara WiFi Interior 360°', price: 499.99, img: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=400&h=300&fit=crop', desc: 'Cámara interior 2K con rotación 360°, seguimiento IA de personas, visión nocturna y audio bidireccional.', specs: { 'Resolución': '2K', 'Rotación': '360°', 'Visión Nocturna': '10m', 'Audio': 'Bidireccional', 'IA': 'Detección personas', 'Storage': 'SD/Nube' }, badge: 'new' },
+            { id: 96, cat: 'smart', name: 'Enchufe Inteligente Consumo', price: 129.99, img: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop', desc: 'Enchufe WiFi con medición de consumo en tiempo real, temporizador, escenas y control desde cualquier lugar del mundo.', specs: { 'Carga': '16A/3680W', 'WiFi': '2.4 GHz', 'Medición': 'kWh', 'Timer': 'Programable', 'Compatible': 'Alexa, Google', 'App': 'iOS/Android' } },
+            { id: 97, cat: 'smart', name: 'Termostato Inteligente IA', price: 1299.99, img: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=400&h=300&fit=crop', desc: 'Termostato con inteligencia artificial, sensor de presencia, aprendizaje automático y ahorro de hasta 30% en energía.', specs: { 'Pantalla': 'Táctil color', 'IA': 'Aprendizaje automático', 'Sensores': 'Temp. + Presencia', 'WiFi': 'Sí', 'Ahorro': 'Hasta 30%', 'Compatible': 'Alexa, Google' } },
+            { id: 98, cat: 'smart', name: 'Cerradura Digital Huella + App', price: 1999.99, img: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=400&h=300&fit=crop', desc: 'Cerradura inteligente con lector de huella, teclado, app móvil, llave de emergencia y registro de últimos 200 accesos.', specs: { 'Acceso': 'Huella, PIN, App, Llave', 'Huellas': 'Hasta 100', 'Batería': '12 meses', 'Material': 'Zinc', 'Registro': '200 accesos', 'Alarma': 'Anti-manipulación' } },
+            { id: 99, cat: 'smart', name: 'Sensor Movimiento PIR WiFi', price: 149.99, img: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=400&h=300&fit=crop', desc: 'Sensor de movimiento PIR inalámbrico con notificaciones al celular, automatizaciones y batería de 2 años.', specs: { 'Detección': 'PIR', 'Alcance': '8m, 110°', 'Batería': 'CR2450 (2 años)', 'WiFi': 'Zigbee/WiFi', 'Notificaciones': 'Push', 'Automatización': 'Sí' } },
+            { id: 100, cat: 'smart', name: 'Timbre Video WiFi 2K', price: 799.99, img: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=400&h=300&fit=crop', desc: 'Timbre con cámara 2K, detección de paquetes, visión nocturna a color y audio bidireccional. Sabe quién llega a tu puerta.', specs: { 'Video': '2K HDR', 'Detección': 'Personas/Paquetes', 'Visión Nocturna': 'Color', 'Audio': 'Bidireccional', 'Batería': '6 meses', 'Ángulo': '160°' } },
+            { id: 101, cat: 'smart', name: 'Robot Cortacésped Automático', price: 4999.99, img: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop', desc: 'Robot cortacésped con GPS, mapeo inteligente, programación por app y sensor de lluvia. Tu jardín perfecto sin esfuerzo.', specs: { 'Cobertura': '600 m²', 'Corte': '15-60mm', 'Batería': '120 min', 'GPS': 'Sí', 'App': 'iOS/Android', 'Sensor': 'Lluvia + Obstáculos' } },
+            { id: 102, cat: 'smart', name: 'Strip LED WiFi 5m RGB', price: 199.99, img: 'https://images.unsplash.com/photo-1507473885765-e6ed057ab3d0?w=400&h=300&fit=crop', desc: 'Tira LED de 5 metros con 16M de colores, sincronización musical, control por app y voz. Transforma cualquier espacio.', specs: { 'Largo': '5 metros', 'LED': '300 RGB', 'Colores': '16 millones', 'Música': 'Sync', 'Control': 'App + Voz', 'Instalación': 'Adhesivo 3M' } }
+        ];
+
+        // GUATEMALA
+        const GUATEMALA_DATA = {
+            'Guatemala': ['Guatemala', 'Mixco', 'Villa Nueva', 'San Miguel Petapa', 'Amatitlán', 'Villa Canales', 'San José Pinula', 'Santa Catarina Pinula', 'Fraijanes', 'San Pedro Ayampuc', 'Chinautla', 'San Juan Sacatepéquez', 'San Raymundo', 'Chuarrancho', 'San José del Golfo', 'Palencia'],
+            'El Progreso': ['Guastatoya', 'Morazán', 'San Agustín Acasaguastlán', 'San Cristóbal Acasaguastlán', 'El Jícaro', 'Sansare', 'Sanarate', 'San Antonio La Paz'],
+            'Sacatepéquez': ['Antigua Guatemala', 'Jocotenango', 'Pastores', 'Sumpango', 'Santo Domingo Xenacoj', 'Santiago Sacatepéquez', 'San Bartolomé Milpas Altas', 'San Lucas Sacatepéquez', 'Santa Lucía Milpas Altas', 'Magdalena Milpas Altas', 'Santa María de Jesús', 'Ciudad Vieja', 'San Miguel Dueñas', 'Alotenango', 'San Antonio Aguas Calientes', 'Santa Catarina Barahona'],
+            'Chimaltenango': ['Chimaltenango', 'San José Poaquil', 'San Martín Jilotepeque', 'Comalapa', 'Santa Apolonia', 'Tecpán Guatemala', 'Patzún', 'Pochuta', 'Patzicía', 'Santa Cruz Balanyá', 'Acatenango', 'Yepocapa', 'San Andrés Itzapa', 'Parramos', 'Zaragoza', 'El Tejar'],
+            'Escuintla': ['Escuintla', 'Santa Lucía Cotzumalguapa', 'La Democracia', 'Siquinalá', 'Masagua', 'Tiquisate', 'La Gomera', 'Guanagazapa', 'San José', 'Iztapa', 'Palín', 'San Vicente Pacaya', 'Nueva Concepción'],
+            'Santa Rosa': ['Cuilapa', 'Barberena', 'Santa Rosa de Lima', 'Casillas', 'San Rafael Las Flores', 'Oratorio', 'San Juan Tecuaco', 'Chiquimulilla', 'Taxisco', 'Santa María Ixhuatán', 'Guazacapán', 'Santa Cruz Naranjo', 'Pueblo Nuevo Viñas', 'Nueva Santa Rosa'],
+            'Sololá': ['Sololá', 'San José Chacayá', 'Santa María Visitación', 'Santa Lucía Utatlán', 'Nahualá', 'Santa Catarina Ixtahuacán', 'Santa Clara La Laguna', 'Concepción', 'San Andrés Semetabaj', 'Panajachel', 'Santa Catarina Palopó', 'San Antonio Palopó', 'San Lucas Tolimán', 'Santa Cruz La Laguna', 'San Pablo La Laguna', 'San Marcos La Laguna', 'San Juan La Laguna', 'San Pedro La Laguna', 'Santiago Atitlán'],
+            'Totonicapán': ['Totonicapán', 'San Cristóbal Totonicapán', 'San Francisco El Alto', 'San Andrés Xecul', 'Momostenango', 'Santa María Chiquimula', 'Santa Lucía La Reforma', 'San Bartolo'],
+            'Quetzaltenango': ['Quetzaltenango', 'Salcajá', 'Olintepeque', 'San Carlos Sija', 'Sibilia', 'Cabricán', 'Cajolá', 'San Miguel Sigüilá', 'Ostuncalco', 'San Mateo', 'Concepción Chiquirichapa', 'San Martín Sacatepéquez', 'Almolonga', 'Cantel', 'Huitán', 'Zunil', 'Colomba', 'San Francisco La Unión', 'El Palmar', 'Coatepeque', 'Génova', 'Flores Costa Cuca', 'La Esperanza', 'Palestina de Los Altos'],
+            'Suchitepéquez': ['Mazatenango', 'Cuyotenango', 'San Francisco Zapotitlán', 'San Bernardino', 'San José El Ídolo', 'Santo Domingo Suchitepéquez', 'San Lorenzo', 'Samayac', 'San Pablo Jocopilas', 'San Antonio Suchitepéquez', 'San Miguel Panán', 'San Gabriel', 'Chicacao', 'Patulul', 'Santa Bárbara', 'San Juan Bautista', 'Santo Tomás La Unión', 'Zunilito', 'Pueblo Nuevo', 'Río Bravo'],
+            'Retalhuleu': ['Retalhuleu', 'San Sebastián', 'Santa Cruz Muluá', 'San Martín Zapotitlán', 'San Felipe', 'San Andrés Villa Seca', 'Champerico', 'Nuevo San Carlos', 'El Asintal'],
+            'San Marcos': ['San Marcos', 'San Pedro Sacatepéquez', 'San Antonio Sacatepéquez', 'Comitancillo', 'San Miguel Ixtahuacán', 'Concepción Tutuapa', 'Tacaná', 'Sibinal', 'Tajumulco', 'Tejutla', 'San Rafael Pie de la Cuesta', 'Nuevo Progreso', 'El Tumbador', 'El Rodeo', 'Malacatán', 'Catarina', 'Ayutla', 'Ocós', 'San Pablo', 'El Quetzal', 'La Reforma', 'Pajapita', 'Ixchiguán', 'San José Ojetenam', 'San Cristóbal Cucho', 'Sipacapa', 'Esquipulas Palo Gordo', 'Río Blanco', 'San Lorenzo'],
+            'Huehuetenango': ['Huehuetenango', 'Chiantla', 'Malacatancito', 'Cuilco', 'Nentón', 'San Pedro Necta', 'Jacaltenango', 'Soloma', 'San Ildefonso Ixtahuacán', 'Santa Bárbara', 'La Libertad', 'La Democracia', 'San Miguel Acatán', 'San Rafael La Independencia', 'Todos Santos Cuchumatán', 'San Juan Atitán', 'Santa Eulalia', 'San Mateo Ixtatán', 'Colotenango', 'San Sebastián Huehuetenango', 'Tectitán', 'Concepción Huista', 'San Juan Ixcoy', 'San Antonio Huista', 'San Sebastián Coatán', 'Barillas', 'Aguacatán', 'San Rafael Petzal', 'San Gaspar Ixchil', 'Santiago Chimaltenango', 'Santa Ana Huista', 'Unión Cantinil', 'Petatán'],
+            'Quiché': ['Santa Cruz del Quiché', 'Chiché', 'Chinique', 'Zacualpa', 'Chajul', 'Chichicastenango', 'Patzité', 'San Antonio Ilotenango', 'San Pedro Jocopilas', 'Cunén', 'San Juan Cotzal', 'Joyabaj', 'Nebaj', 'San Andrés Sajcabajá', 'Uspantán', 'Sacapulas', 'San Bartolomé Jocotenango', 'Canillá', 'Chicamán', 'Ixcán', 'Pachalum'],
+            'Baja Verapaz': ['Salamá', 'San Miguel Chicaj', 'Rabinal', 'Cubulco', 'Granados', 'Santa Cruz El Chol', 'San Jerónimo', 'Purulhá'],
+            'Alta Verapaz': ['Cobán', 'Santa Cruz Verapaz', 'San Cristóbal Verapaz', 'Tactic', 'Tamahú', 'Tucurú', 'Panzós', 'Senahú', 'San Pedro Carchá', 'San Juan Chamelco', 'Lanquín', 'Cahabón', 'Chisec', 'Chahal', 'Fray Bartolomé de las Casas', 'Santa Catalina La Tinta', 'Raxruhá'],
+            'Petén': ['Flores', 'San José', 'San Benito', 'San Andrés', 'La Libertad', 'San Francisco', 'Santa Ana', 'Dolores', 'San Luis', 'Sayaxché', 'Melchor de Mencos', 'Poptún', 'Las Cruces', 'El Chal'],
+            'Izabal': ['Puerto Barrios', 'Livingston', 'El Estor', 'Morales', 'Los Amates'],
+            'Zacapa': ['Zacapa', 'Estanzuela', 'Río Hondo', 'Gualán', 'Teculután', 'Usumatlán', 'Cabañas', 'San Diego', 'La Unión', 'Huité', 'San Jorge'],
+            'Chiquimula': ['Chiquimula', 'San José La Arada', 'San Juan Ermita', 'Jocotán', 'Camotán', 'Olopa', 'Esquipulas', 'Concepción Las Minas', 'Quetzaltepeque', 'San Jacinto', 'Ipala'],
+            'Jalapa': ['Jalapa', 'San Pedro Pinula', 'San Luis Jilotepeque', 'San Manuel Chaparrón', 'San Carlos Alzatate', 'Monjas', 'Mataquescuintla'],
+            'Jutiapa': ['Jutiapa', 'El Progreso', 'Santa Catarina Mita', 'Agua Blanca', 'Asunción Mita', 'Yupiltepeque', 'Atescatempa', 'Jerez', 'El Adelanto', 'Zapotitlán', 'Comapa', 'Jalpatagua', 'Conguaco', 'Moyuta', 'Pasaco', 'San José Acatempa', 'Quesada']
+        };
+
+        // ===== STATE =====
+        let state = {
+            cart: JSON.parse(localStorage.getItem('dh_cart') || '[]'),
+            user: JSON.parse(localStorage.getItem('dh_user') || 'null'),
+            users: JSON.parse(localStorage.getItem('dh_users') || '[]'),
+            reviews: JSON.parse(localStorage.getItem('dh_reviews') || '{}'),
+            offers: JSON.parse(localStorage.getItem('dh_offers') || '[]'),
+            orders: JSON.parse(localStorage.getItem('dh_orders') || '[]'),
+            customProducts: JSON.parse(localStorage.getItem('dh_custom_products') || '[]'),
+            deletedProductIds: JSON.parse(localStorage.getItem('dh_deleted_ids') || '[]'),
+            currentRoute: 'home', searchQuery: '', selectedRating: 0, detailQty: 1
+        };
+
+        function getAllProducts() {
+            let all = [...PRODUCTS_DATA, ...state.customProducts].filter(p => !state.deletedProductIds.includes(p.id));
+            state.offers.forEach(o => {
+                if (new Date(o.expiry) > new Date()) {
+                    all = all.map(p => {
+                        if (o.productId === 'all' || p.id === parseInt(o.productId) || p.cat === o.productId) {
+                            const d = o.type === 'percent' ? p.price * (o.value / 100) : o.value;
+                            return { ...p, originalPrice: p.price, price: Math.max(0, p.price - d), hasOffer: true, offerLabel: o.type === 'percent' ? `-${o.value}%` : `-Q${o.value}` };
+                        } return p;
+                    });
+                }
+            }); return all;
+        }
+
+        function saveState() {
+            localStorage.setItem('dh_cart', JSON.stringify(state.cart));
+            localStorage.setItem('dh_user', JSON.stringify(state.user));
+            localStorage.setItem('dh_users', JSON.stringify(state.users));
+            localStorage.setItem('dh_reviews', JSON.stringify(state.reviews));
+            localStorage.setItem('dh_offers', JSON.stringify(state.offers));
+            localStorage.setItem('dh_orders', JSON.stringify(state.orders));
+            localStorage.setItem('dh_custom_products', JSON.stringify(state.customProducts));
+            localStorage.setItem('dh_deleted_ids', JSON.stringify(state.deletedProductIds));
+        }
+
+        function navigateTo(route) { state.currentRoute = route; window.location.hash = route; renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        window.addEventListener('hashchange', () => { state.currentRoute = window.location.hash.slice(1) || 'home'; renderApp(); });
+
+        function showToast(msg, type = 'success') {
+            const c = document.getElementById('toastContainer'), t = document.createElement('div');
+            t.className = `toast toast-${type}`;
+            const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+            t.innerHTML = `<i class="fas ${icons[type]}"></i> ${msg}`;
+            c.appendChild(t); setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(100px)'; setTimeout(() => t.remove(), 300); }, 3000);
+        }
+
+        function addToCart(id, qty = 1) {
+            const p = getAllProducts().find(x => x.id === id); if (!p) return;
+            const e = state.cart.find(i => i.id === id);
+            if (e) e.qty += qty; else state.cart.push({ id, qty });
+            saveState(); updateCartBadge(); showToast(`${p.name} agregado al carrito`);
+        }
+        function removeFromCart(id) { state.cart = state.cart.filter(i => i.id !== id); saveState(); updateCartBadge(); if (state.currentRoute === 'cart') renderApp(); }
+        function updateCartQty(id, d) { const i = state.cart.find(x => x.id === id); if (i) { i.qty += d; if (i.qty <= 0) { removeFromCart(id); return; } } saveState(); updateCartBadge(); if (state.currentRoute === 'cart') renderApp(); }
+        function getCartTotal() { const p = getAllProducts(); return state.cart.reduce((s, i) => { const pr = p.find(x => x.id === i.id); return s + (pr ? pr.price * i.qty : 0); }, 0); }
+        function updateCartBadge() { const b = document.getElementById('cartBadge'), t = state.cart.reduce((s, i) => s + i.qty, 0); if (t > 0) { b.classList.remove('hidden'); b.textContent = t; b.classList.add('bounce'); setTimeout(() => b.classList.remove('bounce'), 400); } else b.classList.add('hidden'); }
+
+        function handleSearch(q) { state.searchQuery = q; if (q.length >= 2) navigateTo('search/' + encodeURIComponent(q)); else if (!q && state.currentRoute.startsWith('search')) navigateTo('home'); }
+
+        function starsHTML(r) { let h = ''; for (let i = 1; i <= 5; i++) { if (i <= Math.floor(r)) h += '<i class="fas fa-star"></i>'; else if (i - 0.5 <= r) h += '<i class="fas fa-star-half-alt"></i>'; else h += '<i class="far fa-star"></i>'; } return `<span class="stars">${h}</span>`; }
+        function getProductRating(id) { const r = state.reviews[id] || []; if (!r.length) return { avg: 0, count: 0 }; return { avg: r.reduce((s, x) => s + x.rating, 0) / r.length, count: r.length }; }
+
+        function productCardHTML(p) {
+            const cat = CATEGORIES.find(c => c.id === p.cat), r = getProductRating(p.id), d = (Math.random() * 0.3).toFixed(2);
+            return `<div class="product-card" style="animation-delay:${d}s">
+        <div class="product-image">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+            ${p.hasOffer ? `<span class="product-badge badge-offer">${p.offerLabel}</span>` : p.badge === 'new' ? '<span class="product-badge badge-new">NUEVO</span>' : ''}
+            <div class="product-actions-overlay">
+                <button class="btn btn-sm btn-white" onclick="navigateTo('product/${p.id}')"><i class="fas fa-eye"></i> Ver más</button>
+            </div>
+        </div>
+        <div class="product-info">
+            <div class="product-category-label">${cat ? cat.name : ''}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-rating">${starsHTML(r.avg)}<span class="rating-count">(${r.count})</span></div>
+            <div class="product-price-row">
+                <div><span class="product-price">Q${p.price.toFixed(2)}</span>${p.originalPrice ? `<span class="product-price-old">Q${p.originalPrice.toFixed(2)}</span>` : ''}</div>
+                <button class="product-add-btn" onclick="event.stopPropagation();addToCart(${p.id})" title="Agregar"><i class="fas fa-plus"></i></button>
+            </div>
+        </div>
+    </div>`;
+        }
+
+        // ===== VIEWS =====
+        function renderHome() {
+            const products = getAllProducts(), featured = products.sort(() => 0.5 - Math.random()).slice(0, 8);
+            return `
+    <section class="hero">
+        <div class="hero-bg-shapes">
+            <div class="hero-shape" style="width:400px;height:400px;background:#0071e3;top:-100px;right:-100px"></div>
+            <div class="hero-shape" style="width:300px;height:300px;background:#af52de;bottom:-50px;left:-50px"></div>
+            <div class="hero-shape" style="width:200px;height:200px;background:#34c759;top:50%;left:60%"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-bolt"></i> Ofertas Exclusivas en Línea</div>
+            <h1>Tu hogar <span class="gtext">Digital</span><br>comienza aquí</h1>
+            <p>Miles de productos con envío a toda Guatemala. Tecnología, hogar, muebles y mucho más.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-white btn-lg" onclick="document.getElementById('catsSection').scrollIntoView({behavior:'smooth'})"><i class="fas fa-th-large"></i> Ver Categorías</button>
+                <button class="btn btn-secondary btn-lg" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3)" onclick="navigateTo('login')"><i class="fas fa-user-plus"></i> Crear Cuenta</button>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="catsSection">
+        <div class="section-header"><h2 class="section-title"><i class="fas fa-th-large" style="color:var(--accent-blue)"></i> Categorías</h2></div>
+        <div class="categories-grid">${CATEGORIES.map(c => { const cnt = products.filter(p => p.cat === c.id).length; return `<div class="category-card" onclick="navigateTo('category/${c.id}')"><div class="category-icon" style="background:${c.gradient}"><i class="${c.icon}"></i></div><h3>${c.name}</h3><div class="cat-count">${cnt} productos</div></div>`; }).join('')}</div>
+    </section>
+    <section class="section">
+        <div class="section-header"><h2 class="section-title"><i class="fas fa-fire" style="color:var(--accent-red)"></i> Productos Destacados</h2><button class="btn btn-sm btn-secondary" onclick="navigateTo('category/all')">Ver todos <i class="fas fa-arrow-right"></i></button></div>
+        <div class="products-grid">${featured.map(p => productCardHTML(p)).join('')}</div>
+    </section>
+    ${CATEGORIES.map(cat => { const cp = products.filter(p => p.cat === cat.id).slice(0, 4); return `<section class="section"><div class="section-header"><h2 class="section-title"><i class="${cat.icon}" style="color:${cat.color}"></i> ${cat.name}</h2><button class="btn btn-sm btn-secondary" onclick="navigateTo('category/${cat.id}')">Ver todos <i class="fas fa-arrow-right"></i></button></div><div class="products-grid">${cp.map(p => productCardHTML(p)).join('')}</div></section>`; }).join('')}
+    ${renderFooter()}`;
+        }
+
+        function renderCategory(catId) {
+            const products = getAllProducts(); let filtered, title;
+            if (catId === 'all') { filtered = products; title = 'Todos los Productos'; }
+            else { const cat = CATEGORIES.find(c => c.id === catId); filtered = products.filter(p => p.cat === catId); title = cat ? cat.name : 'Categoría'; }
+            return `<div class="section"><div class="breadcrumb"><a href="#home">Inicio</a> <i class="fas fa-chevron-right" style="font-size:0.55rem"></i> ${title}</div><div class="section-header"><h2 class="section-title">${title} <span style="color:var(--text-muted);font-size:0.95rem;font-weight:400">(${filtered.length})</span></h2></div><div class="products-grid">${filtered.map(p => productCardHTML(p)).join('')}</div></div>${renderFooter()}`;
+        }
+
+        function renderSearch(q) {
+            const products = getAllProducts(), query = decodeURIComponent(q).toLowerCase();
+            const f = products.filter(p => p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.cat.includes(query));
+            return `<div class="section"><div class="section-header"><h2 class="section-title"><i class="fas fa-search" style="color:var(--accent-blue)"></i> Resultados para "${decodeURIComponent(q)}" <span style="color:var(--text-muted);font-size:0.95rem">(${f.length})</span></h2></div>${f.length ? `<div class="products-grid">${f.map(p => productCardHTML(p)).join('')}</div>` : '<div class="cart-empty"><i class="fas fa-search"></i><h2>Sin resultados</h2><p style="color:var(--text-secondary)">Intenta con otras palabras</p></div>'}</div>`;
+        }
+
+        function renderProductDetail(id) {
+            const p = getAllProducts().find(x => x.id === parseInt(id)); if (!p) return '<div class="section"><h2>Producto no encontrado</h2></div>';
+            const cat = CATEGORIES.find(c => c.id === p.cat), r = getProductRating(p.id), reviews = state.reviews[p.id] || [];
+            return `<div class="product-detail">
+        <div class="breadcrumb"><a href="#home">Inicio</a> <i class="fas fa-chevron-right" style="font-size:0.55rem"></i> <a href="#category/${p.cat}">${cat ? cat.name : ''}</a> <i class="fas fa-chevron-right" style="font-size:0.55rem"></i> ${p.name}</div>
+        <div class="product-detail-grid">
+            <div class="detail-image-container"><img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">${p.hasOffer ? `<span class="product-badge badge-offer" style="top:16px;left:16px;font-size:0.9rem;padding:6px 14px">${p.offerLabel}</span>` : ''}</div>
+            <div class="detail-info">
+                <div class="detail-category">${cat ? cat.name : ''}</div>
+                <h1>${p.name}</h1>
+                <div class="detail-rating">${starsHTML(r.avg)} <span class="avg">${r.avg.toFixed(1)}</span> <span class="count">(${r.count} reseñas)</span></div>
+                <div class="detail-price">Q${p.price.toFixed(2)}${p.originalPrice ? `<span class="old-price">Q${p.originalPrice.toFixed(2)}</span>` : ''}</div>
+                <p class="detail-description">${p.desc}</p>
+                ${p.specs ? `<div class="detail-specs"><h3><i class="fas fa-list-ul"></i> Especificaciones</h3>${Object.entries(p.specs).map(([k, v]) => `<div class="spec-row"><span class="spec-label">${k}</span><span class="spec-value">${v}</span></div>`).join('')}</div>` : ''}
+                <div class="detail-quantity"><span style="font-weight:600">Cantidad:</span><div class="qty-control"><button class="qty-btn" onclick="changeQty(-1)"><i class="fas fa-minus"></i></button><span class="qty-value" id="detailQty">${state.detailQty}</span><button class="qty-btn" onclick="changeQty(1)"><i class="fas fa-plus"></i></button></div></div>
+                <div class="detail-buttons">
+                    <button class="btn btn-primary btn-lg" onclick="addToCart(${p.id},state.detailQty);state.detailQty=1"><i class="fas fa-cart-plus"></i> Agregar al Carrito</button>
+                    <button class="btn btn-secondary btn-lg" onclick="addToCart(${p.id},state.detailQty);state.detailQty=1;navigateTo('cart')"><i class="fas fa-bolt"></i> Comprar Ahora</button>
+                </div>
+            </div>
+        </div>
+        <div class="reviews-section">
+            <h2><i class="fas fa-star" style="color:var(--accent-amber)"></i> Calificaciones y Comentarios</h2>
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:1.2rem;padding:1rem;background:#f9f9fb;border-radius:var(--radius-md)">
+                <div style="text-align:center"><div style="font-size:2.5rem;font-weight:900;color:var(--accent-amber)">${r.avg.toFixed(1)}</div>${starsHTML(r.avg)}<div style="color:var(--text-muted);font-size:0.82rem;margin-top:3px">${r.count} reseñas</div></div>
+            </div>
+            <div class="review-form">
+                <h3 style="font-size:0.95rem;margin-bottom:0.8rem">Deja tu opinión</h3>
+                <div class="rating-input" id="ratingInput">${[1, 2, 3, 4, 5].map(i => `<button class="star-btn" onclick="setRating(${i})"><i class="fas fa-star"></i></button>`).join('')}</div>
+                <textarea id="reviewText" placeholder="Escribe tu comentario..."></textarea>
+                <button class="btn btn-primary btn-sm" onclick="submitReview(${p.id})"><i class="fas fa-paper-plane"></i> Enviar</button>
+            </div>
+            ${reviews.length === 0 ? '<p style="color:var(--text-muted);text-align:center;padding:1.5rem">Sé el primero en dejar una reseña</p>' : reviews.map(rv => `<div class="review-item"><div class="review-header"><div class="review-avatar">${rv.user ? rv.user[0].toUpperCase() : 'U'}</div><div><div class="review-author">${rv.user}</div><div class="review-date">${rv.date}</div></div><div class="review-stars" style="margin-left:auto">${starsHTML(rv.rating)}</div></div><p class="review-text">${rv.text}</p></div>`).join('')}
+        </div>
+    </div>${renderFooter()}`;
+        }
+        function changeQty(d) { state.detailQty = Math.max(1, state.detailQty + d); const e = document.getElementById('detailQty'); if (e) e.textContent = state.detailQty; }
+        function setRating(r) { state.selectedRating = r; document.querySelectorAll('#ratingInput .star-btn').forEach((b, i) => b.classList.toggle('active', i < r)); }
+        function submitReview(id) {
+            if (!state.selectedRating) { showToast('Selecciona calificación', 'error'); return; }
+            const t = document.getElementById('reviewText').value.trim(); if (!t) { showToast('Escribe un comentario', 'error'); return; }
+            if (!state.reviews[id]) state.reviews[id] = [];
+            state.reviews[id].unshift({ user: state.user ? state.user.name : 'Anónimo', rating: state.selectedRating, text: t, date: new Date().toLocaleDateString('es-GT') });
+            state.selectedRating = 0; saveState(); showToast('¡Reseña publicada!'); renderApp();
+        }
+
+        function renderCart() {
+            const products = getAllProducts();
+            if (!state.cart.length) return `<div class="cart-page"><div class="cart-empty" style="animation:fadeIn 0.4s ease"><i class="fas fa-shopping-cart"></i><h2>Tu carrito está vacío</h2><p style="color:var(--text-secondary);margin-bottom:1.2rem">Agrega productos para comenzar</p><button class="btn btn-primary" onclick="navigateTo('home')"><i class="fas fa-store"></i> Ir a comprar</button></div></div>`;
+            const sub = getCartTotal(), ship = sub > 500 ? 0 : 35, total = sub + ship;
+            return `<div class="cart-page" style="animation:fadeIn 0.4s ease">
+        <h1><i class="fas fa-shopping-cart" style="color:var(--accent-blue)"></i> Mi Carrito (${state.cart.reduce((s, i) => s + i.qty, 0)})</h1>
+        <div style="display:grid;grid-template-columns:1fr 330px;gap:1.5rem">
+            <div>${state.cart.map(item => { const p = products.find(x => x.id === item.id); if (!p) return ''; return `<div class="cart-item"><div class="cart-item-img"><img src="${p.img}" alt="${p.name}"></div><div class="cart-item-info"><div class="cart-item-name">${p.name}</div><div class="cart-item-price">Q${p.price.toFixed(2)}</div></div><div class="qty-control"><button class="qty-btn" onclick="updateCartQty(${item.id},-1)"><i class="fas fa-minus"></i></button><span class="qty-value">${item.qty}</span><button class="qty-btn" onclick="updateCartQty(${item.id},1)"><i class="fas fa-plus"></i></button></div><div style="font-weight:700;min-width:90px;text-align:right">Q${(p.price * item.qty).toFixed(2)}</div><button class="cart-item-remove" onclick="removeFromCart(${item.id})"><i class="fas fa-trash-alt"></i></button></div>`; }).join('')}</div>
+            <div class="cart-summary"><h3>Resumen</h3><div class="cart-summary-row"><span>Subtotal</span><span>Q${sub.toFixed(2)}</span></div><div class="cart-summary-row"><span>Envío</span><span>${ship === 0 ? '<span class="text-success">Gratis</span>' : 'Q' + ship.toFixed(2)}</span></div><div class="cart-summary-row cart-summary-total"><span>Total</span><span class="text-success">Q${total.toFixed(2)}</span></div><button class="btn btn-primary btn-block btn-lg mt-4" onclick="navigateTo('checkout')"><i class="fas fa-lock"></i> Pagar</button><button class="btn btn-secondary btn-block mt-2" onclick="navigateTo('home')"><i class="fas fa-arrow-left"></i> Seguir Comprando</button></div>
+        </div>
+    </div>`;
+        }
+
+        let selPayMethod = '';
+        function renderCheckout() {
+            if (!state.cart.length) { navigateTo('cart'); return ''; }
+            const products = getAllProducts(), sub = getCartTotal(), ship = sub > 500 ? 0 : 35, total = sub + ship;
+            return `<div class="checkout-grid" style="animation:fadeIn 0.4s ease">
+        <div><button class="back-btn" onclick="navigateTo('cart')"><i class="fas fa-arrow-left"></i> Volver</button>
+            <div class="form-container"><div class="form-header"><h1><i class="fas fa-wallet" style="color:var(--accent-blue)"></i> Método de Pago</h1><p>Selecciona cómo deseas pagar</p></div>
+                <div class="delivery-options" style="margin-bottom:1.5rem">
+                    <div class="delivery-option" id="payCard" onclick="selPay('card')"><i class="fas fa-credit-card"></i><h3>Tarjeta</h3><p>Crédito o débito</p></div>
+                    <div class="delivery-option" id="payCash" onclick="selPay('cash')"><i class="fas fa-money-bill-wave"></i><h3>Contra Entrega</h3><p>Paga al recibir</p></div>
+                </div>
+                <div id="cardFormSection" class="hidden">
+                <div class="payment-card-visual"><div style="display:flex;justify-content:space-between"><div class="card-chip"></div><i class="fab fa-cc-visa" style="font-size:1.8rem;opacity:0.7"></i></div><div class="card-number-display" id="cardDisp">•••• •••• •••• ••••</div><div class="card-bottom"><div><div style="font-size:0.6rem;opacity:0.5;margin-bottom:2px">TITULAR</div><span id="cardNameDisp">NOMBRE</span></div><div><div style="font-size:0.6rem;opacity:0.5;margin-bottom:2px">VENCE</div><span id="cardExpDisp">MM/AA</span></div></div></div>
+                <div class="form-group"><label>Número de tarjeta</label><input type="text" class="form-control" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"></div>
+                <div class="form-group"><label>Nombre del titular</label><input type="text" class="form-control" id="cardName" placeholder="Como aparece en la tarjeta" oninput="document.getElementById('cardNameDisp').textContent=this.value.toUpperCase()||'NOMBRE'"></div>
+                <div class="form-row"><div class="form-group"><label>Vencimiento</label><input type="text" class="form-control" id="cardExp" placeholder="MM/AA" maxlength="5" oninput="fmtExp(this)"></div><div class="form-group"><label>CVV</label><input type="password" class="form-control" id="cardCVV" placeholder="•••" maxlength="4"></div></div>
+                </div>
+                <div id="cashInfo" class="hidden" style="padding:1.5rem;background:#f0fdf4;border:1px solid rgba(52,199,89,0.2);border-radius:var(--radius-md);text-align:center">
+                    <i class="fas fa-money-bill-wave" style="font-size:2.5rem;color:var(--accent-emerald);margin-bottom:0.8rem"></i>
+                    <h3 style="margin-bottom:0.3rem">Pago Contra Entrega</h3>
+                    <p style="color:var(--text-secondary);font-size:0.88rem">Pagarás en efectivo o con tarjeta al momento de recibir tu pedido.</p>
+                    <p style="color:var(--accent-emerald);font-weight:700;font-size:1.1rem;margin-top:0.5rem">Total a pagar: Q${total.toFixed(2)}</p>
+                </div>
+                <button class="btn btn-success btn-block btn-lg mt-4" onclick="pay()"><i class="fas fa-arrow-right"></i> Continuar</button>
+            </div>
+        </div>
+        <div><div class="order-summary-sidebar"><h3 style="margin-bottom:0.8rem"><i class="fas fa-receipt"></i> Pedido</h3>${state.cart.map(i => { const p = products.find(x => x.id === i.id); if (!p) return ''; return `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border-color);font-size:0.82rem"><span>${p.name} ×${i.qty}</span><span style="font-weight:600">Q${(p.price * i.qty).toFixed(2)}</span></div>`; }).join('')}<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border-color);font-size:0.82rem"><span>Envío</span><span>${ship === 0 ? '<span class="text-success">Gratis</span>' : 'Q' + ship.toFixed(2)}</span></div><div style="display:flex;justify-content:space-between;padding:10px 0;font-size:1.05rem;font-weight:800"><span>Total</span><span class="text-success">Q${total.toFixed(2)}</span></div></div></div>
+    </div>`;
+        }
+        function selPay(m) {
+            selPayMethod = m;
+            document.getElementById('payCard').classList.toggle('selected', m === 'card');
+            document.getElementById('payCash').classList.toggle('selected', m === 'cash');
+            document.getElementById('cardFormSection').classList.toggle('hidden', m !== 'card');
+            document.getElementById('cashInfo').classList.toggle('hidden', m !== 'cash');
+        }
+        function fmtCard(i) { let v = i.value.replace(/\D/g, '').substring(0, 16); i.value = v.replace(/(\d{4})(?=\d)/g, '$1 '); document.getElementById('cardDisp').textContent = i.value || '•••• •••• •••• ••••'; const ic = document.querySelector('.payment-card-visual .fab'); if (v.startsWith('4')) ic.className = 'fab fa-cc-visa'; else if (v.startsWith('5')) ic.className = 'fab fa-cc-mastercard'; else if (v.startsWith('3')) ic.className = 'fab fa-cc-amex'; else ic.className = 'fab fa-cc-visa'; }
+        function fmtExp(i) { let v = i.value.replace(/\D/g, '').substring(0, 4); if (v.length >= 2) v = v.substring(0, 2) + '/' + v.substring(2); i.value = v; document.getElementById('cardExpDisp').textContent = v || 'MM/AA'; }
+        function pay() {
+            if (!selPayMethod) { showToast('Selecciona un método de pago', 'error'); return; }
+            if (selPayMethod === 'card') {
+                const n = document.getElementById('cardNum').value.replace(/\s/g, ''), nm = document.getElementById('cardName').value, e = document.getElementById('cardExp').value, c = document.getElementById('cardCVV').value;
+                if (n.length < 16) { showToast('Número inválido', 'error'); return; } if (!nm) { showToast('Ingresa el titular', 'error'); return; } if (e.length < 5) { showToast('Fecha inválida', 'error'); return; } if (c.length < 3) { showToast('CVV inválido', 'error'); return; }
+            }
+            navigateTo('delivery');
+        }
+
+        let selShipSpeed = '';
+        function renderDelivery() {
+            return `<div class="form-page wide" style="animation:fadeIn 0.4s ease"><div class="form-container">
+        <div class="form-header"><h1><i class="fas fa-truck" style="color:var(--accent-emerald)"></i> Entrega</h1><p>¿Cómo deseas recibir tu pedido?</p></div>
+        <div class="delivery-options">
+            <div class="delivery-option" id="optP" onclick="selDel('pickup')"><i class="fas fa-store"></i><h3>Recoger en Tienda</h3><p>Sin costo adicional</p></div>
+            <div class="delivery-option" id="optS" onclick="selDel('shipping')"><i class="fas fa-shipping-fast"></i><h3>Envío a Domicilio</h3><p>Recibe en tu dirección</p></div>
+        </div>
+        <div id="shipForm" class="hidden">
+            <h3 style="margin-bottom:1.2rem"><i class="fas fa-truck-fast" style="color:var(--accent-purple)"></i> Velocidad de Envío</h3>
+            <div class="delivery-options" style="margin-bottom:1.5rem">
+                <div class="delivery-option" id="speedNormal" onclick="selSpeed('normal')" style="border-width:2px">
+                    <i class="fas fa-truck" style="color:var(--accent-blue)"></i>
+                    <h3>Envío Normal</h3>
+                    <p>Entrega en 3-5 días hábiles</p>
+                    <div style="margin-top:0.5rem;font-weight:800;color:var(--accent-emerald);font-size:1.1rem">Gratis</div>
+                </div>
+                <div class="delivery-option" id="speedExpress" onclick="selSpeed('express')" style="border-width:2px">
+                    <i class="fas fa-bolt" style="color:var(--accent-amber)"></i>
+                    <h3>Envío Express</h3>
+                    <p>Entrega en 24-48 horas</p>
+                    <div style="margin-top:0.5rem;font-weight:800;color:var(--accent-amber);font-size:1.1rem">+ Q75.00</div>
+                </div>
+            </div>
+            <h3 style="margin-bottom:1.2rem"><i class="fas fa-map-marker-alt" style="color:var(--accent-red)"></i> Dirección de Envío</h3>
+            <div class="form-group"><label>Nombre completo</label><input type="text" class="form-control" id="sName" value="${state.user ? state.user.name : ''}"></div>
+            <div class="form-group"><label>Teléfono</label><input type="tel" class="form-control" id="sPhone" placeholder="5555-0000"></div>
+            <div class="form-group"><label>Dirección exacta</label><textarea class="form-control" id="sAddr" placeholder="Zona, calle, número, referencias..." style="min-height:60px"></textarea></div>
+            <div class="form-row">
+                <div class="form-group"><label>Departamento</label><select class="form-control" id="sDept" onchange="loadMuni()"><option value="">Selecciona</option>${Object.keys(GUATEMALA_DATA).map(d => `<option value="${d}">${d}</option>`).join('')}</select></div>
+                <div class="form-group"><label>Municipio</label><select class="form-control" id="sMuni"><option value="">Selecciona</option></select></div>
+            </div>
+        </div>
+        <button class="btn btn-success btn-block btn-lg mt-4" onclick="confirmOrder()"><i class="fas fa-check-circle"></i> Confirmar Pedido</button>
+    </div></div>`;
+        }
+        let selMethod = '';
+        function selDel(m) { selMethod = m; document.getElementById('optP').classList.toggle('selected', m === 'pickup'); document.getElementById('optS').classList.toggle('selected', m === 'shipping'); document.getElementById('shipForm').classList.toggle('hidden', m !== 'shipping'); if (m === 'pickup') selShipSpeed = ''; }
+        function selSpeed(s) { selShipSpeed = s; document.getElementById('speedNormal').classList.toggle('selected', s === 'normal'); document.getElementById('speedExpress').classList.toggle('selected', s === 'express'); }
+        function loadMuni() { const d = document.getElementById('sDept').value, s = document.getElementById('sMuni'); s.innerHTML = '<option value="">Selecciona</option>'; if (d && GUATEMALA_DATA[d]) GUATEMALA_DATA[d].forEach(m => s.innerHTML += `<option value="${m}">${m}</option>`); }
+        function confirmOrder() {
+            if (!selMethod) { showToast('Selecciona método de entrega', 'error'); return; }
+            if (selMethod === 'shipping') {
+                if (!selShipSpeed) { showToast('Selecciona velocidad de envío', 'error'); return; }
+                const n = document.getElementById('sName').value, p = document.getElementById('sPhone').value, a = document.getElementById('sAddr').value, d = document.getElementById('sDept').value, m = document.getElementById('sMuni').value;
+                if (!n || !p || !a || !d || !m) { showToast('Completa todos los campos', 'error'); return; }
+            }
+            const expressCost = (selMethod === 'shipping' && selShipSpeed === 'express') ? 75 : 0;
+            const oid = 'DH-' + Date.now().toString(36).toUpperCase();
+            state.orders.push({ id: oid, items: [...state.cart], total: getCartTotal() + expressCost, date: new Date().toLocaleDateString('es-GT'), method: selMethod, shipping: selShipSpeed, payment: selPayMethod, user: state.user ? state.user.email : 'guest' });
+            state.cart = []; saveState(); updateCartBadge(); navigateTo('confirmation/' + oid);
+        }
+        function renderConfirmation(oid) { return `<div class="confirmation-page" style="animation:fadeIn 0.5s ease"><div class="confirmation-icon"><i class="fas fa-check"></i></div><h1>¡Compra Exitosa!</h1><p style="color:var(--text-secondary);margin-bottom:1.2rem">Tu pedido ha sido procesado correctamente</p><div class="order-number"><i class="fas fa-receipt"></i> ${oid}</div><p style="color:var(--text-muted)">Gracias por comprar en Digital Home</p><button class="btn btn-primary btn-lg mt-4" onclick="navigateTo('home')"><i class="fas fa-home"></i> Volver</button></div>`; }
+
+        // AUTH
+        function renderLogin() {
+            if (state.user) return renderProfile();
+            return `<div class="form-page" style="animation:fadeIn 0.4s ease"><div class="form-container">
+        <div class="form-header"><div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));display:flex;align-items:center;justify-content:center;margin:0 auto 0.8rem;font-size:1.3rem;color:#fff"><i class="fas fa-user"></i></div><h1 id="authT">Iniciar Sesión</h1><p id="authS">Ingresa a tu cuenta Digital Home</p></div>
+        <div id="loginF">
+            <div class="form-group"><label>Email</label><input type="email" class="form-control" id="lEmail" placeholder="tu@email.com"></div>
+            <div class="form-group"><label>Contraseña</label><input type="password" class="form-control" id="lPass" placeholder="Tu contraseña"></div>
+            <button class="btn btn-primary btn-block btn-lg mt-4" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Ingresar</button>
+            <div class="form-toggle">¿No tienes cuenta? <a onclick="toggleAuth()">Regístrate</a></div>
+        </div>
+        <div id="regF" class="hidden">
+            <div class="form-group"><label>Nombre</label><input type="text" class="form-control" id="rName" placeholder="Tu nombre"></div>
+            <div class="form-group"><label>Email</label><input type="email" class="form-control" id="rEmail" placeholder="tu@email.com"></div>
+            <div class="form-group"><label>Teléfono</label><input type="tel" class="form-control" id="rPhone" placeholder="5555-0000"></div>
+            <div class="form-group"><label>Contraseña</label><input type="password" class="form-control" id="rPass" placeholder="Mín. 6 caracteres"></div>
+            <button class="btn btn-success btn-block btn-lg mt-4" onclick="doRegister()"><i class="fas fa-user-plus"></i> Crear Cuenta</button>
+            <div class="form-toggle">¿Ya tienes cuenta? <a onclick="toggleAuth()">Inicia sesión</a></div>
+        </div>
+    </div></div>`;
+        }
+        function toggleAuth() { const l = document.getElementById('loginF'), r = document.getElementById('regF'), t = document.getElementById('authT'), s = document.getElementById('authS'); l.classList.toggle('hidden'); r.classList.toggle('hidden'); if (l.classList.contains('hidden')) { t.textContent = 'Crear Cuenta'; s.textContent = 'Únete a Digital Home'; } else { t.textContent = 'Iniciar Sesión'; s.textContent = 'Ingresa a tu cuenta'; } }
+        function doLogin() {
+            const e = document.getElementById('lEmail').value, p = document.getElementById('lPass').value;
+            if (!e || !p) { showToast('Completa todos los campos', 'error'); return; }
+            if (e === 'admin' && p === 'admin123') { state.user = { name: 'Administrador', email: 'admin', role: 'admin' }; saveState(); showToast('¡Bienvenido Admin!'); updateUserNav(); navigateTo('admin'); return; }
+            const u = state.users.find(x => x.email === e && x.password === p);
+            if (u) { state.user = { name: u.name, email: u.email, phone: u.phone, role: 'user' }; saveState(); showToast(`¡Hola ${u.name}!`); updateUserNav(); navigateTo('home'); }
+            else showToast('Credenciales incorrectas', 'error');
+        }
+        function doRegister() {
+            const n = document.getElementById('rName').value, e = document.getElementById('rEmail').value, ph = document.getElementById('rPhone').value, p = document.getElementById('rPass').value;
+            if (!n || !e || !p) { showToast('Completa los campos', 'error'); return; } if (p.length < 6) { showToast('Contraseña: mín. 6 caracteres', 'error'); return; }
+            if (state.users.find(x => x.email === e)) { showToast('Email ya registrado', 'error'); return; }
+            state.users.push({ name: n, email: e, phone: ph, password: p }); state.user = { name: n, email: e, phone: ph, role: 'user' };
+            saveState(); showToast('¡Cuenta creada!'); updateUserNav(); navigateTo('home');
+        }
+        function renderProfile() {
+            const uo = state.orders.filter(o => o.user === state.user.email || o.user === 'guest');
+            return `<div class="form-page" style="animation:fadeIn 0.4s ease"><div class="form-container">
+        <div class="form-header"><div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));display:flex;align-items:center;justify-content:center;margin:0 auto 0.8rem;font-size:1.8rem;color:#fff"><i class="fas fa-user"></i></div><h1>${state.user.name}</h1><p>${state.user.email}</p></div>
+        ${state.user.role === 'admin' ? '<button class="btn btn-primary btn-block mb-3" onclick="navigateTo(\'admin\')"><i class="fas fa-cog"></i> Panel Admin</button>' : ''}
+        <div style="background:#f9f9fb;border-radius:var(--radius-md);padding:1.2rem;margin-bottom:1.2rem"><h3 style="margin-bottom:0.8rem;font-size:0.95rem"><i class="fas fa-history" style="color:var(--accent-blue)"></i> Mis Pedidos</h3>${uo.length === 0 ? '<p style="color:var(--text-muted);font-size:0.88rem">Sin pedidos aún</p>' : uo.map(o => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-color);font-size:0.85rem"><span><i class="fas fa-receipt" style="color:var(--accent-blue)"></i> ${o.id}</span><span>${o.date}</span><span class="text-success">Q${o.total.toFixed(2)}</span></div>`).join('')}</div>
+        <button class="btn btn-danger btn-block" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+    </div></div>`;
+        }
+        function doLogout() { state.user = null; saveState(); updateUserNav(); showToast('Sesión cerrada'); navigateTo('home'); }
+        function updateUserNav() { const b = document.getElementById('userNavText'); b.textContent = state.user ? state.user.name.split(' ')[0] : 'Cuenta'; }
+
+        // ADMIN
+        let adminView = 'products';
+        function renderAdmin() {
+            if (!state.user || state.user.role !== 'admin') return `<div class="form-page"><div class="form-container text-center" style="text-align:center"><h2>Acceso Denegado</h2><p style="color:var(--text-secondary);margin:0.8rem 0">Inicia sesión como admin</p><button class="btn btn-primary" onclick="navigateTo('login')">Iniciar Sesión</button></div></div>`;
+            const all = getAllProducts();
+            return `<div class="admin-layout">
+        <div class="admin-sidebar"><div style="padding:0 1.3rem 1.2rem;border-bottom:1px solid var(--border-color);margin-bottom:0.8rem"><div style="font-weight:800"><i class="fas fa-cog" style="color:var(--accent-blue)"></i> Admin</div></div>
+            <div class="admin-sidebar-item ${adminView === 'products' ? 'active' : ''}" onclick="adminView='products';renderApp()"><i class="fas fa-box"></i> Productos</div>
+            <div class="admin-sidebar-item ${adminView === 'add' ? 'active' : ''}" onclick="adminView='add';renderApp()"><i class="fas fa-plus-circle"></i> Agregar</div>
+            <div class="admin-sidebar-item ${adminView === 'offers' ? 'active' : ''}" onclick="adminView='offers';renderApp()"><i class="fas fa-tags"></i> Ofertas</div>
+            <div class="admin-sidebar-item" onclick="navigateTo('home')"><i class="fas fa-home"></i> Tienda</div>
+        </div>
+        <div class="admin-content">${adminView === 'products' ? adminProducts(all) : adminView === 'add' ? adminAdd() : adminOffers(all)}</div>
+    </div>`;
+        }
+        function adminProducts(all) {
+            return `<h2 style="margin-bottom:1.2rem"><i class="fas fa-box" style="color:var(--accent-blue)"></i> Productos (${all.length})</h2>
+    <div class="admin-stats">
+        <div class="stat-card"><div class="stat-icon" style="background:rgba(0,113,227,0.1);color:var(--accent-blue)"><i class="fas fa-box"></i></div><div class="stat-value">${all.length}</div><div class="stat-label">Productos</div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:rgba(52,199,89,0.1);color:var(--accent-emerald)"><i class="fas fa-shopping-cart"></i></div><div class="stat-value">${state.orders.length}</div><div class="stat-label">Pedidos</div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:rgba(175,82,222,0.1);color:var(--accent-purple)"><i class="fas fa-users"></i></div><div class="stat-value">${state.users.length}</div><div class="stat-label">Usuarios</div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:rgba(255,149,0,0.1);color:var(--accent-amber)"><i class="fas fa-tags"></i></div><div class="stat-value">${state.offers.length}</div><div class="stat-label">Ofertas</div></div>
+    </div>
+    <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>ID</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Acciones</th></tr></thead><tbody>${all.map(p => `<tr><td>#${p.id}</td><td><strong>${p.name}</strong></td><td>${CATEGORIES.find(c => c.id === p.cat)?.name || p.cat}</td><td>Q${p.price.toFixed(2)}</td><td><button class="btn btn-sm btn-primary" onclick="editProd(${p.id})" style="margin-right:4px"><i class="fas fa-edit"></i></button><button class="btn btn-sm btn-danger" onclick="delProd(${p.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('')}</tbody></table></div>`;
+        }
+        function adminAdd() {
+            return `<h2 style="margin-bottom:1.2rem"><i class="fas fa-plus-circle" style="color:var(--accent-emerald)"></i> Agregar Producto</h2>
+    <div style="max-width:560px">
+        <div class="form-group"><label>Nombre</label><input type="text" class="form-control" id="apN"></div>
+        <div class="form-row"><div class="form-group"><label>Precio (Q)</label><input type="number" class="form-control" id="apP" step="0.01"></div><div class="form-group"><label>Categoría</label><select class="form-control" id="apC">${CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</select></div></div>
+        <div class="form-group"><label>URL de imagen</label><input type="text" class="form-control" id="apI" placeholder="https://..."></div>
+        <div class="form-group"><label>Descripción</label><textarea class="form-control" id="apD" style="min-height:80px"></textarea></div>
+        <div class="form-group"><label>Especificaciones (Clave: Valor, una por línea)</label><textarea class="form-control" id="apS" style="min-height:60px"></textarea></div>
+        <button class="btn btn-success btn-lg" onclick="addProd()"><i class="fas fa-plus"></i> Agregar</button>
+    </div>`;
+        }
+        function addProd() {
+            const n = document.getElementById('apN').value, p = parseFloat(document.getElementById('apP').value), c = document.getElementById('apC').value, img = document.getElementById('apI').value, d = document.getElementById('apD').value, st = document.getElementById('apS').value;
+            if (!n || !p) { showToast('Nombre y precio requeridos', 'error'); return; }
+            const specs = {}; st.split('\n').forEach(l => { const parts = l.split(':'); if (parts.length >= 2) specs[parts[0].trim()] = parts.slice(1).join(':').trim(); });
+            state.customProducts.push({ id: Date.now(), cat: c, name: n, price: p, img: img || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop', desc: d, specs, badge: 'new' });
+            saveState(); showToast('Producto agregado'); adminView = 'products'; renderApp();
+        }
+        function delProd(id) { if (confirm('¿Eliminar este producto?')) { state.deletedProductIds.push(id); state.customProducts = state.customProducts.filter(p => p.id !== id); saveState(); showToast('Eliminado'); renderApp(); } }
+        function editProd(id) {
+            const p = getAllProducts().find(x => x.id === id); if (!p) return;
+            const ov = document.createElement('div'); ov.className = 'modal-overlay'; ov.onclick = e => { if (e.target === ov) ov.remove(); };
+            ov.innerHTML = `<div class="modal-content"><div class="modal-header"><h2>Editar</h2><button class="modal-close" onclick="this.closest('.modal-overlay').remove()"><i class="fas fa-times"></i></button></div>
+        <div class="form-group"><label>Nombre</label><input type="text" class="form-control" id="eN" value="${p.name}"></div>
+        <div class="form-gro up"><label>Precio</label><input type="number" class="form-control" id="eP" value="${p.price}" step="0.01"></div>
+        <div class="form-group"><label>Categoría</label><select class="form-control" id="eC">${CATEGORIES.map(c => `<option value="${c.id}" ${c.id === p.cat ? 'selected' : ''}>${c.name}</option>`).join('')}</select></div>
+        <div class="form-group"><label>Imagen URL</label><input type="text" class="form-control" id="eI" value="${p.img || ''}"></div>
+        <div class="form-group"><label>Descripción</label><textarea class="form-control" id="eD" style="min-height:60px">${p.desc || ''}</textarea></div>
+        <button class="btn btn-success btn-block mt-2" onclick="saveProd(${id})"><i class="fas fa-save"></i> Guardar</button></div>`;
+            document.body.appendChild(ov);
+        }
+        function saveProd(id) {
+            const n = document.getElementById('eN').value, p = parseFloat(document.getElementById('eP').value), c = document.getElementById('eC').value, img = document.getElementById('eI').value, d = document.getElementById('eD').value;
+            const ci = state.customProducts.findIndex(x => x.id === id);
+            if (ci >= 0) state.customProducts[ci] = { ...state.customProducts[ci], name: n, price: p, cat: c, img, desc: d };
+            else { state.deletedProductIds.push(id); const orig = PRODUCTS_DATA.find(x => x.id === id); state.customProducts.push({ ...orig, id: Date.now(), name: n, price: p, cat: c, img, desc: d }); }
+            saveState(); document.querySelector('.modal-overlay').remove(); showToast('Actualizado'); renderApp();
+        }
+        function adminOffers(all) {
+            return `<h2 style="margin-bottom:1.2rem"><i class="fas fa-tags" style="color:var(--accent-amber)"></i> Ofertas</h2>
+    <div style="max-width:560px;margin-bottom:1.5rem"><div class="form-container">
+        <h3 style="margin-bottom:0.8rem">Nueva Oferta</h3>
+        <div class="form-group"><label>Aplicar a</label><select class="form-control" id="oT"><option value="all">Todos</option>${CATEGORIES.map(c => `<option value="${c.id}">Cat: ${c.name}</option>`).join('')}${all.slice(0, 20).map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select></div>
+        <div class="form-row"><div class="form-group"><label>Tipo</label><select class="form-control" id="oTy"><option value="percent">Porcentaje %</option><option value="fixed">Monto Q</option></select></div><div class="form-group"><label>Valor</label><input type="number" class="form-control" id="oV" min="1"></div></div>
+        <div class="form-group"><label>Expira</label><input type="date" class="form-control" id="oE"></div>
+        <button class="btn btn-success" onclick="createOffer()"><i class="fas fa-plus"></i> Crear</button>
+    </div></div>
+    <h3 style="margin-bottom:0.8rem">Activas</h3>
+    ${state.offers.length === 0 ? '<p style="color:var(--text-muted)">Sin ofertas</p>' : state.offers.map((o, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem;background:#fff;border:1px solid var(--border-color);border-radius:var(--radius-md);margin-bottom:0.5rem"><div><strong>${o.type === 'percent' ? o.value + '%' : 'Q' + o.value} desc.</strong> <span style="color:var(--text-muted)">→ ${o.productId === 'all' ? 'Todos' : o.productId}</span> <span style="color:var(--text-muted)">Exp: ${o.expiry}</span></div><button class="btn btn-sm btn-danger" onclick="delOffer(${i})"><i class="fas fa-trash"></i></button></div>`).join('')}`;
+        }
+        function createOffer() { const t = document.getElementById('oT').value, ty = document.getElementById('oTy').value, v = parseFloat(document.getElementById('oV').value), e = document.getElementById('oE').value; if (!v || !e) { showToast('Completa campos', 'error'); return; } state.offers.push({ productId: t, type: ty, value: v, expiry: e }); saveState(); showToast('Oferta creada'); renderApp(); }
+        function delOffer(i) { state.offers.splice(i, 1); saveState(); showToast('Eliminada'); renderApp(); }
+
+        function renderFooter() {
+            return `<footer class="footer"><div class="footer-grid">
+        <div class="footer-brand"><h3><i class="fas fa-store"></i> Digital Home</h3><p>Tu tienda en línea de confianza en Guatemala. Tecnología, hogar, muebles y más con envío a todo el país.</p><div style="margin-top:0.8rem;display:flex;gap:8px"><button class="btn-icon"><i class="fab fa-facebook-f"></i></button><button class="btn-icon"><i class="fab fa-instagram"></i></button><a href="https://wa.me/50241571803" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Contáctanos por WhatsApp"><i class="fab fa-whatsapp"></i></a><button class="btn-icon"><i class="fab fa-tiktok"></i></button></div></div>
+        <div class="footer-links"><h4>Categorías</h4>${CATEGORIES.slice(0, 5).map(c => `<a href="#category/${c.id}">${c.name}</a>`).join('')}</div>
+        <div class="footer-links"><h4>Más</h4>${CATEGORIES.slice(5).map(c => `<a href="#category/${c.id}">${c.name}</a>`).join('')}</div>
+        <div class="footer-links"><h4>Mi Cuenta</h4><a href="#login">Iniciar Sesión</a><a href="#cart">Mi Carrito</a><a href="#login">Mis Pedidos</a><a href="#login">Registrarse</a></div>
+    </div><div class="footer-bottom"><p> 2026 Digital Home Guatemala. Todos los derechos reservados. Hecho con <i class="fas fa-heart" style="color:var(--accent-red)"></i> en Guatemala</p></div></footer>`;
+        }
+
+        function renderApp() {
+            const app = document.getElementById('app'), r = state.currentRoute;
+            if (r === 'home' || r === '') app.innerHTML = renderHome();
+            else if (r.startsWith('category/')) app.innerHTML = renderCategory(r.split('/')[1]);
+            else if (r.startsWith('product/')) { state.detailQty = 1; app.innerHTML = renderProductDetail(r.split('/')[1]); }
+            else if (r.startsWith('search/')) app.innerHTML = renderSearch(r.split('/')[1]);
+            else if (r === 'cart') app.innerHTML = renderCart();
+            else if (r === 'checkout') app.innerHTML = renderCheckout();
+            else if (r === 'delivery') app.innerHTML = renderDelivery();
+            else if (r.startsWith('confirmation/')) app.innerHTML = renderConfirmation(r.split('/')[1]);
+            else if (r === 'login') app.innerHTML = renderLogin();
+            else if (r === 'admin') app.innerHTML = renderAdmin();
+            else app.innerHTML = renderHome();
+            setTimeout(() => { document.querySelectorAll('.product-card').forEach((c, i) => { c.style.animationDelay = `${i * 0.04}s`; }); }, 10);
+        }
+
+        function toggleMobileSearch() { document.getElementById('mobileSearch').classList.toggle('show'); }
+        window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+
+        function init() {
+            state.currentRoute = window.location.hash.slice(1) || 'home';
+            updateCartBadge(); updateUserNav();
+            if (Object.keys(state.reviews).length === 0) {
+                state.reviews = {
+                    1: [{ user: 'Carlos M.', rating: 5, text: 'Excelente TV, la imagen 4K es impresionante. Muy satisfecho.', date: '10/04/2026' }, { user: 'María G.', rating: 4, text: 'Muy buena calidad. El sistema Tizen funciona perfecto.', date: '08/04/2026' }, { user: 'José L.', rating: 5, text: 'El mejor televisor que he tenido. Super recomendado.', date: '05/04/2026' }],
+                    23: [{ user: 'Pedro R.', rating: 5, text: 'Laptop increíble para gaming. Corre todo en ultra.', date: '12/04/2026' }, { user: 'Ana S.', rating: 4, text: 'Muy potente. La pantalla 144Hz se nota mucho.', date: '09/04/2026' }],
+                    63: [{ user: 'Luis H.', rating: 5, text: 'La PS5 es una maravilla. Carga ultra rápida.', date: '11/04/2026' }, { user: 'Diego F.', rating: 5, text: 'Gráficos de otro nivel. El DualSense es genial.', date: '07/04/2026' }, { user: 'Andrea M.', rating: 4, text: 'Excelente consola con exclusivos increíbles.', date: '03/04/2026' }],
+                    55: [{ user: 'Sofía P.', rating: 5, text: 'El mejor café que he preparado en casa.', date: '10/04/2026' }, { user: 'Roberto C.', rating: 4, text: 'Fácil de usar y café delicioso.', date: '06/04/2026' }],
+                    44: [{ user: 'Fernando T.', rating: 5, text: 'Mi espalda lo agradece. Mejor inversión para oficina.', date: '09/04/2026' }, { user: 'Laura V.', rating: 5, text: 'Super cómoda. Materiales de primera.', date: '04/04/2026' }],
+                    76: [{ user: 'Gabriel R.', rating: 5, text: 'Zapatillas ultra cómodas y livianas.', date: '11/04/2026' }, { user: 'Daniela M.', rating: 4, text: 'Excelentes para correr. Muy buena amortiguación.', date: '08/04/2026' }]
+                };
+                saveState();
+            }
+            renderApp();
+        }
+        init();
+    </script>
+</body>
+
+</html>
